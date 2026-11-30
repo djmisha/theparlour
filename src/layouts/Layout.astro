@@ -1,4 +1,26 @@
 ---
+import '@fontsource/cinzel/latin-400.css';
+import '@fontsource/cinzel/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-300.css';
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-700.css';
+import '@fontsource/eb-garamond/latin-400.css';
+import '@fontsource/eb-garamond/latin-400-italic.css';
+import '@fontsource/eb-garamond/latin-500.css';
+import '@fontsource/eb-garamond/latin-700.css';
+import cinzelRoman from '@fontsource/cinzel/files/cinzel-latin-400-normal.woff2?url';
+import cormorantRoman from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url';
+import ebRoman from '@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2?url';
+import '../styles/tokens.css';
+import '../styles/styles.css';
+import '../styles/responsive.css';
+import '../styles/content-styles.css';
+import '../styles/transitions.css';
+import '../styles/dynamic-styles.css';
+
 interface Props {
   title: string;
   description?: string;
@@ -7,6 +29,10 @@ interface Props {
   ogDescription?: string;
   ogUrl?: string;
   ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  preloadImage?: string;
+  preloadImageSrcset?: string;
   noindex?: boolean;
   structuredData?: object | object[];
   hideFooter?: boolean;
@@ -23,6 +49,10 @@ const {
   ogDescription,
   ogUrl = SITE_URL,
   ogImage = DEFAULT_OG_IMAGE,
+  ogImageWidth = 2000,
+  ogImageHeight = 1489,
+  preloadImage,
+  preloadImageSrcset,
   noindex = false,
   structuredData,
   hideFooter = false,
@@ -112,8 +142,8 @@ const allStructuredData = [
     <meta property="og:type" content="website">
     <meta property="og:url" content={canonicalUrl}>
     <meta property="og:image" content={ogImage}>
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content={ogImageWidth}>
+    <meta property="og:image:height" content={ogImageHeight}>
     <meta property="og:image:alt" content={resolvedOgTitle}>
     <meta property="og:site_name" content="The Parlour">
     <meta property="og:locale" content="en_US">
@@ -135,12 +165,11 @@ const allStructuredData = [
     <link rel="apple-touch-icon" href="/image/favicon.png">
     <link rel="manifest" href="/site.webmanifest">
 
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Google Fonts Import — Antique Serif Display + Elegant Old-Style -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="preload" href={cinzelRoman} as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href={cormorantRoman} as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href={ebRoman} as="font" type="font/woff2" crossorigin>
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high">}
+    {preloadImageSrcset && <link rel="preload" as="image" imagesrcset={preloadImageSrcset} imagesizes="100vw" fetchpriority="high">}
 
     <!-- Page transition: hide content immediately if arriving from a transition -->
     <script>
@@ -154,13 +183,6 @@ const allStructuredData = [
       })();
     </script>
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="/styles/tokens.css">
-    <link rel="stylesheet" href="/styles/styles.css">
-    <link rel="stylesheet" href="/styles/responsive.css">
-    <link rel="stylesheet" href="/styles/content-styles.css">
-    <link rel="stylesheet" href="/styles/transitions.css">
-    <link rel="stylesheet" href="/styles/dynamic-styles.css">
 </head>
 <body>
     <header class="main-header">

@@ -1,24 +1,28 @@
-# Ring 76 - San Diego Magic Club Website
+# The Parlour
 
-The official website for Ring 76, the Honest Sid Gerhart Ring of the International Brotherhood of Magicians in San Diego.
+The website for The Parlour, an invitation-only society of magic in San Diego.
+
+Live site: [https://www.parloursociety.org](https://www.parloursociety.org)
 
 ## Tech Stack
 
-- **Framework**: [Astro](https://astro.build/) with React integration
-- **Styling**: Plain CSS
-- **Deployment**: Static site generation, deployable to Netlify
+- **Framework**: [Astro](https://astro.build/) 7 with the React integration
+- **UI**: React 19 islands (`/effects`, resource icons), tsparticles, react-icons
+- **Styling**: Plain CSS bundled by Vite from `src/styles/`
+- **Fonts**: Cinzel, Cormorant Garamond, and EB Garamond self-hosted with Fontsource
+- **Deployment**: Static build on Netlify from `main`
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22.23.4+ (see `.nvmrc`)
 - npm
 
 ### Installation
 
 ```bash
-npm install
+npm ci
 ```
 
 ### Development
@@ -27,7 +31,7 @@ npm install
 npm run dev
 ```
 
-The development server will start at `http://localhost:4321`.
+The development server starts at `http://localhost:4321`.
 
 ### Build
 
@@ -35,7 +39,7 @@ The development server will start at `http://localhost:4321`.
 npm run build
 ```
 
-The static site will be generated in the `dist/` directory.
+The static site is generated in `dist/`.
 
 ### Preview
 
@@ -43,65 +47,58 @@ The static site will be generated in the `dist/` directory.
 npm run preview
 ```
 
-Preview the production build locally.
-
 ## Project Structure
 
 ```
-├── public/              # Static assets
-│   ├── image/           # Images (heroes, logos, etc.)
-│   ├── js/              # Client-side JavaScript modules
-│   └── styles/          # CSS stylesheets
+├── public/              # Static assets served as-is
+│   ├── image/           # Favicon, Open Graph photo, random homepage heroes
+│   └── js/              # Browser scripts (not bundled; jQuery stays on the CDN)
 ├── src/
-│   ├── components/      # Reusable Astro components
-│   ├── data/            # Static JSON data (events, officers, links, etc.)
-│   ├── layouts/         # Page layouts
-│   ├── pages/           # Route pages
-│   └── styles/          # Source CSS files
-├── astro.config.mjs     # Astro configuration
-├── netlify.toml         # Netlify deployment config
-├── package.json         # Dependencies and scripts
-└── tsconfig.json        # TypeScript configuration
+│   ├── assets/images/   # Content photographs optimized by astro:assets
+│   ├── components/      # Astro and React components
+│   ├── data/            # Static JSON and image helpers
+│   ├── effects/         # Particle effect modules for /effects
+│   ├── layouts/         # Shared page layout
+│   ├── pages/           # Routes
+│   └── styles/          # Global CSS, imported by the layout
+├── astro.config.mjs
+├── netlify.toml
+└── package.json
 ```
+
+Stylesheets live in `src/styles/` and are imported from `src/layouts/Layout.astro` in cascade order: tokens, styles, responsive, content-styles, transitions, dynamic-styles. They stay global because the browser scripts target those class names. JavaScript still lives in `public/js/` for now.
 
 ## Pages
 
 | Route | Description |
 |-------|-------------|
-| `/` | Home - Hero, about, events, magic arts, benefits, library, contact |
-| `/about` | Club history since 1948, values, membership info |
-| `/board` | Current officers, responsibilities, elections |
-| `/contact` | Membership application & payment |
-| `/donate` | Donation options (time, items, money) |
-| `/hall-of-fame` | Past presidents, award winners |
-| `/links` | Magic resource directory (filterable) |
-| `/membership` | Membership types & benefits |
-| `/meetings` | Meeting schedule, location, expectations |
-| `/newsletter` | Newsletter archive from 1988-present |
+| `/` | Home |
+| `/the-society` | The society |
+| `/gatherings` | Gatherings |
+| `/the-council` | The Council |
+| `/membership` | Membership |
+| `/resources` | The Collection |
+| `/patronage` | Patronage |
+| `/hall-of-masters` | Hall of Masters |
+| `/learn` | The Conservatory |
+| `/hire-magician` | Hire a magician |
+| `/effects` | Effects testbed (`noindex`) |
 
-## Data Management
+## Data
 
-Database-driven content has been migrated to static JSON files in `src/data/`:
+Static JSON in `src/data/`:
 
-- `events.json` - Upcoming meetings and events
-- `officers.json` - Board member information
-- `links.json` - Magic links directory
-- `hall-of-fame.json` - Awards and recognition data
+- `events.json` — gatherings
+- `officers.json` — Council offices
+- `links.json` — resource directory
+- `hall-of-fame.json` — Hall of Masters
 
-To update content, edit the corresponding JSON file and rebuild the site.
+Edit the JSON and rebuild.
 
 ## Deployment
 
-### Netlify
-
-The site is configured for Netlify deployment:
-
-1. Connect the repository to Netlify
-2. Build command: `npm run build`
-3. Publish directory: `dist`
-
-The `netlify.toml` file contains the deployment configuration.
+Netlify builds with `npm run build` and publishes `dist`. Node is pinned to 22.23.4 in `netlify.toml`.
 
 ## License
 
-All rights reserved - I.B.M. Ring 76 - San Diego Magic Club
+All rights reserved — The Parlour

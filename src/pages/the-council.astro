@@ -2,7 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import Icon from '../components/Icon.astro';
+import CoverPhoto from '../components/CoverPhoto.astro';
+import { coverImage } from '../data/images';
+import heroPhoto from '../assets/images/hero-board.jpg';
 
+const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
@@ -10,10 +14,14 @@ import Icon from '../components/Icon.astro';
   description="Meet The Council — the distinguished leaders who guide The Parlour, the world's most exclusive private magic society. Stewards of tradition and excellence."
   keywords="magic, exclusive magic club, private magic society, magic council, magic leadership"
   ogUrl="https://www.parloursociety.org/the-council"
-  ogImage="https://www.parloursociety.org/image/hero-board.jpg"
+  ogImage={new URL(hero.src, Astro.site).href}
+  ogImageWidth={hero.width}
+  ogImageHeight={hero.height}
+  preloadImageSrcset={hero.srcset}
 >
     <!-- Hero Section -->
-    <section class="hero-section content-hero content-hero-board">
+    <section class="hero-section content-hero">
+        <CoverPhoto {...hero} eager />
         <div class="content-container">
             <h1>The Council</h1>
             <p class="lead">The guardians of our tradition</p>

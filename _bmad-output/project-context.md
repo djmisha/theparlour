@@ -1,7 +1,7 @@
 ---
 project_name: 'theparlour'
 user_name: 'Misha'
-date: '2026-04-10'
+date: '2026-11-30'
 sections_completed: ['technology_stack', 'language_rules', 'framework_rules', 'testing_rules', 'quality_rules', 'workflow_rules', 'anti_patterns']
 existing_patterns_found: 12
 status: 'complete'
@@ -17,15 +17,19 @@ _This file contains critical rules and patterns that AI agents must follow when 
 
 ## Technology Stack & Versions
 
-- Runtime/build model: Node.js 18+ with static-site output (Astro build).
-- Framework core: Astro `^5.15.8`.
+- Runtime/build model: Node.js `>=22.23.4` (`.nvmrc`, `package.json` `engines`, and Netlify `NODE_VERSION`) with static-site output.
+- Framework core: Astro `^7.4.13`. `compressHTML` stays `true` so markup keeps HTML-aware whitespace compression.
 - Astro integrations:
-	- `@astrojs/react` `^4.2.1`
-	- `@astrojs/sitemap` `^3.7.2`
+	- `@astrojs/react` `^7.1.9` (React 19)
+	- `@astrojs/sitemap` `^3.7.6`
 - UI runtime:
 	- React `^19.1.0`
 	- React DOM `^19.1.0`
 	- React Icons `^5.6.0`
+- Fonts, self-hosted from Fontsource latin files (only the weights the CSS uses):
+	- `@fontsource/cinzel`
+	- `@fontsource/cormorant-garamond` (includes weight 300 for `.links-page-title`)
+	- `@fontsource/eb-garamond`
 - Effects/particles:
 	- `@tsparticles/react` `^3.0.0`
 	- `@tsparticles/slim` `^3.9.1`
@@ -33,11 +37,11 @@ _This file contains critical rules and patterns that AI agents must follow when 
 	- `@tsparticles/plugin-emitters-shape-square` `^3.9.1`
 - TypeScript baseline: extends `astro/tsconfigs/base`.
 - Astro site config:
-	- `site`: `https://theparlour.com`
+	- `site`: `https://www.parloursociety.org`
 	- integrations: `react()` and `sitemap()`
 - Styling and browser scripts:
-	- Plain CSS under `public/styles/`
-	- Plain JS modules under `public/js/`
+	- Plain global CSS under `src/styles/`, imported from `src/layouts/Layout.astro` in cascade order: tokens, styles, responsive, content-styles, transitions, dynamic-styles. Vite emits one hashed stylesheet.
+	- Plain JS modules still under `public/js/`. Do not move them into `src/scripts` unless that migration is the task. jQuery stays on the CDN.
 
 ## Critical Implementation Rules
 
@@ -87,7 +91,7 @@ _This file contains critical rules and patterns that AI agents must follow when 
 
 - Match existing naming conventions: PascalCase for Astro/TSX components, kebab-case for route pages, and kebab-case JSON data files.
 - Keep responsibilities separated: Astro for pages/layout/composition, TS/TSX for typed interactive behavior, `public/js/` for browser utility scripts.
-- Do not introduce large inline styles in production-facing components; prefer shared stylesheets under `public/styles/`.
+- Do not introduce large inline styles in production-facing components; prefer shared stylesheets under `src/styles/`.
 - Keep comments sparse and high-value, especially around non-obvious animation/effect behavior.
 - Preserve import order style: external packages first, then internal modules, with `import type` for type-only dependencies.
 - Avoid broad refactors during focused tasks; preserve existing APIs and structure unless explicitly requested.
@@ -100,7 +104,7 @@ _This file contains critical rules and patterns that AI agents must follow when 
 
 - Use existing npm scripts as the canonical local workflow: `npm run dev`, `npm run build`, and `npm run preview`.
 - Keep changes scoped per task/story; avoid mixing unrelated refactors with content, SEO, or effect behavior updates.
-- For dependency changes, add only when required, keep compatibility with Astro 5 + React 19, and verify manifest/lockfile consistency.
+- For dependency changes, add only when required, keep compatibility with Astro 7 + React 19, and verify manifest/lockfile consistency.
 - For route/page edits, verify canonical URL and metadata behavior remains aligned with `site` in `astro.config.mjs`.
 - For Netlify-impacting changes, preserve static build assumptions and keep `netlify.toml` behavior valid.
 - Keep generated planning/implementation artifacts under `_bmad-output/` rather than source folders.
@@ -121,6 +125,7 @@ _This file contains critical rules and patterns that AI agents must follow when 
 - Do not increase particle/animation intensity without checking mobile performance and interaction smoothness.
 - Do not change JSON data shapes in `src/data/` without updating all consumers.
 - Do not ship global style or script changes without regression checks across primary routes.
+- Do not replace the homepage hero's preloaded background. `setupRandomHero` in `public/js/main.js` layers a random `/image/hero-01`–`10` photo on top of that background.
 
 ---
 
@@ -140,4 +145,4 @@ _This file contains critical rules and patterns that AI agents must follow when 
 - Revisit after major architectural or workflow changes.
 - Use this file as the first context artifact for any new AI-driven implementation session.
 
-Last Updated: 2026-04-10
+Last Updated: 2026-11-30

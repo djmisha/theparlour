@@ -2,6 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import Icon from '../components/Icon.astro';
+import CoverPhoto from '../components/CoverPhoto.astro';
+import { coverImage } from '../data/images';
+import heroPhoto from '../assets/images/hero-membership.jpg';
+
+const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
@@ -9,10 +14,14 @@ import Icon from '../components/Icon.astro';
   description="Membership in The Parlour is a sacred privilege, passed down through generations of master conjurers. Only those who demonstrate unwavering dedication to the craft and the highest moral character are considered."
   keywords="exclusive magic club membership, San Diego magician society, private magic club, elite magic society, San Diego magic membership, secret magic society"
   ogUrl="https://www.parloursociety.org/membership"
-  ogImage="https://www.parloursociety.org/image/hero-membership.jpg"
+  ogImage={new URL(hero.src, Astro.site).href}
+  ogImageWidth={hero.width}
+  ogImageHeight={hero.height}
+  preloadImageSrcset={hero.srcset}
 >
     <!-- Hero Section -->
-    <section class="hero-section content-hero content-hero-membership">
+    <section class="hero-section content-hero">
+        <CoverPhoto {...hero} eager />
         <div class="content-container">
             <h1>Membership</h1>
             <p class="lead">A privilege, not a right</p>

@@ -2,6 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import Icon from '../components/Icon.astro';
+import CoverPhoto from '../components/CoverPhoto.astro';
+import { coverImage } from '../data/images';
+import heroPhoto from '../assets/images/library.jpg';
+
+const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
@@ -9,10 +14,14 @@ import Icon from '../components/Icon.astro';
   description="The Conservatory of Conjury is The Parlour's sacred institution of magical learning — a guided path from first wonder to master practitioner, crafted by the world's finest conjurers."
   keywords="learn magic, magic lessons, magic school, conjury, sleight of hand, magic education, prestidigitation, magic course, learn sleight of hand, San Diego magic"
   ogUrl="https://www.parloursociety.org/learn"
-  ogImage="https://www.parloursociety.org/image/library.jpg"
+  ogImage={new URL(hero.src, Astro.site).href}
+  ogImageWidth={hero.width}
+  ogImageHeight={hero.height}
+  preloadImageSrcset={hero.srcset}
 >
     <!-- Hero Section -->
-    <section class="hero-section content-hero content-hero-learn">
+    <section class="hero-section content-hero">
+        <CoverPhoto {...hero} eager />
         <div class="content-container">
             <h1>The Conservatory<br>of Conjury</h1>
             <p class="lead">Where mastery is cultivated, not conferred</p>
