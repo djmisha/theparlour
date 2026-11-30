@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   trailingSlash: 'never',
+  compressHTML: true,
   integrations: [
     react(),
     sitemap({
