@@ -127,43 +127,43 @@ p {
 }
 
 .content-hero-about {
-  background-image: url('../image/hero-about.jpg');
+  background-image: url('/image/hero-about.jpg');
 }
 
 .content-hero-meetings {
-  background-image: url('../image/hero-meetings.jpg');
+  background-image: url('/image/hero-meetings.jpg');
 }
 
 .content-hero-board {
-  background-image: url('../image/hero-board.jpg');
+  background-image: url('/image/hero-board.jpg');
 }
 
 .content-hero-contact {
-  background-image: url('../image/hero-contact.jpg');
+  background-image: url('/image/hero-contact.jpg');
 }
 
 .content-hero-membership {
-  background-image: url('../image/hero-membership.jpg');
+  background-image: url('/image/hero-membership.jpg');
 }
 
 .content-hero-newsletter {
-  background-image: url('../image/hero-newsletter.jpg');
+  background-image: url('/image/hero-newsletter.jpg');
 }
 
 .content-hero-links {
-  background-image: url('../image/hero-links.jpg');
+  background-image: url('/image/hero-links.jpg');
 }
 
 .content-hero-donate {
-  background-image: url('../image/hero-donate.jpg');
+  background-image: url('/image/hero-donate.jpg');
 }
 
 .content-hero-halloffame {
-  background-image: url('../image/hero-halloffame.jpg');
+  background-image: url('/image/hero-halloffame.jpg');
 }
 
 .content-hero-learn {
-  background-image: url('../image/library.jpg');
+  background-image: url('/image/library.jpg');
 }
 
 .hero-section:before {
@@ -860,11 +860,6 @@ footer {
         transform: translate(-50%, -50%);
     }
 }
-@keyframes blinkEyes {
-    0% { height: 18px; }
-    50% { height: 2px; }
-    100% { height: 18px; }
-}
 .magic-eyes {
     position: fixed;
     top: 30px;
@@ -1062,7 +1057,7 @@ footer {
     padding: 80px 0;
     position: relative;
     overflow: hidden;
-    background-image: url('../image/library.jpg'); 
+    background-image: url('/image/library.jpg'); 
     background-size: cover;
 }
 .library-section::before {
@@ -1246,7 +1241,7 @@ footer {
     position: relative;
     overflow: hidden;
     border-top: none;
-    background-image: url('../image/experience.jpg');
+    background-image: url('/image/experience.jpg');
     background-size: cover;
     background-position: center;
 }
