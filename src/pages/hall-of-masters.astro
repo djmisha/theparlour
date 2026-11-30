@@ -2,7 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import AwardCard from '../components/AwardCard.astro';
+import CoverPhoto from '../components/CoverPhoto.astro';
 import hallOfFameData from '../data/hall-of-fame.json';
+import { coverImage } from '../data/images';
+import heroPhoto from '../assets/images/hero-halloffame.jpg';
+
+const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
@@ -10,10 +15,14 @@ import hallOfFameData from '../data/hall-of-fame.json';
   description="The Hall of Masters — honoring those who have elevated the art to its highest form. Discover the distinguished leaders and laureates of The Parlour."
   keywords="magic, exclusive magic club, private magic society, magic awards, magic masters"
   ogUrl="https://www.parloursociety.org/hall-of-masters"
-  ogImage="https://www.parloursociety.org/image/hero-halloffame.jpg"
+  ogImage={new URL(hero.src, Astro.site).href}
+  ogImageWidth={hero.width}
+  ogImageHeight={hero.height}
+  preloadImageSrcset={hero.srcset}
 >
     <!-- Hero Section -->
-    <section class="hero-section content-hero content-hero-halloffame">
+    <section class="hero-section content-hero">
+        <CoverPhoto {...hero} eager />
         <div class="content-container">
             <h1>Hall of Masters</h1>
             <p class="lead">Those who have elevated the art to its highest form</p>

@@ -1,6 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
+import CoverPhoto from '../components/CoverPhoto.astro';
+import { coverImage } from '../data/images';
+import heroPhoto from '../assets/images/hero-donate.jpg';
+
+const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
@@ -8,10 +13,14 @@ import SectionDivider from '../components/SectionDivider.astro';
   description="Support The Parlour — the world's most exclusive private magic society. Contribute your time, expertise, or financial patronage to preserve the art."
   keywords="magic, exclusive magic club, private magic society, support magic, magic patronage"
   ogUrl="https://www.parloursociety.org/patronage"
-  ogImage="https://www.parloursociety.org/image/hero-donate.jpg"
+  ogImage={new URL(hero.src, Astro.site).href}
+  ogImageWidth={hero.width}
+  ogImageHeight={hero.height}
+  preloadImageSrcset={hero.srcset}
 >
     <!-- Hero Section -->
-    <section class="hero-section content-hero content-hero-donate">
+    <section class="hero-section content-hero">
+        <CoverPhoto {...hero} eager />
         <div class="content-container">
             <h1>Patronage</h1>
             <p class="lead">Support the preservation of the art</p>

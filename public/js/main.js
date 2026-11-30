@@ -1,13 +1,20 @@
 // Main.js - Initializes all functionality
 
-// Random hero image for the homepage
+// The section background is already set and preloaded. Layer the random
+// photo on top of it so the first paint does not wait for this script.
 window.setupRandomHero = function () {
   var hero = document.getElementById('hero');
   if (!hero || !hero.classList.contains('hero-home')) return;
+  if (hero.querySelector('.hero-random')) return;
   var total = 10;
   var index = Math.floor(Math.random() * total) + 1;
   var pad = index < 10 ? '0' + index : '' + index;
-  hero.style.backgroundImage = 'url(/image/hero-' + pad + '.webp)';
+  var img = document.createElement('img');
+  img.className = 'hero-random cover-photo';
+  img.alt = '';
+  img.decoding = 'async';
+  img.src = '/image/hero-' + pad + '.webp';
+  hero.insertBefore(img, hero.firstChild);
 };
 
 // Contact form overlay

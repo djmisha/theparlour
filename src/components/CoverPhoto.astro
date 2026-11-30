@@ -1,0 +1,24 @@
+---
+interface Props {
+  src: string;
+  srcset: string;
+  width: number;
+  height: number;
+  eager?: boolean;
+}
+
+const { src, srcset, width, height, eager = false } = Astro.props;
+---
+
+<img
+  class="cover-photo"
+  src={src}
+  srcset={srcset}
+  sizes="100vw"
+  width={width}
+  height={height}
+  alt=""
+  decoding="async"
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'low'}
+/>

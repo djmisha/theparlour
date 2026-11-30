@@ -2,6 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import Icon from '../components/Icon.astro';
+import CoverPhoto from '../components/CoverPhoto.astro';
+import { coverImage } from '../data/images';
+import heroPhoto from '../assets/images/hero-about.jpg';
+
+const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
@@ -9,10 +14,14 @@ import Icon from '../components/Icon.astro';
   description="Discover The Parlour — the world's most exclusive private society of magicians. An invitation-only collective dedicated to the mastery of sleight of hand, conjury, and the performing arts of illusion."
   keywords="magic society, exclusive magician club, private magic club, magic history, conjuring arts, sleight of hand masters, magicians"
   ogUrl="https://www.parloursociety.org/the-society"
-  ogImage="https://www.parloursociety.org/image/hero-about.jpg"
+  ogImage={new URL(hero.src, Astro.site).href}
+  ogImageWidth={hero.width}
+  ogImageHeight={hero.height}
+  preloadImageSrcset={hero.srcset}
 >
     <!-- Hero Section -->
-    <section class="hero-section content-hero content-hero-about">
+    <section class="hero-section content-hero">
+        <CoverPhoto {...hero} eager />
         <div class="content-container">
             <h1>The Society</h1>
             <p class="lead">Where the impossible becomes art</p>

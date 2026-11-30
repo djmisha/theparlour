@@ -1,7 +1,17 @@
 ---
+import { getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import Icon from '../components/Icon.astro';
+import CoverPhoto from '../components/CoverPhoto.astro';
+import { coverImage } from '../data/images';
+import heroLcp from '../../public/image/hero-06.webp';
+import experiencePhoto from '../assets/images/experience.jpg';
+import libraryPhoto from '../assets/images/library.jpg';
+
+const lcp = await getImage({ src: heroLcp, width: 1200, format: 'webp', quality: 70 });
+const experienceImage = await coverImage(experiencePhoto);
+const libraryImage = await coverImage(libraryPhoto);
 
 const homePageSchema = {
   "@context": "https://schema.org",
@@ -30,9 +40,12 @@ const homePageSchema = {
   keywords="magic club, exclusive magic society, private magic club, magic show, sleight of hand, conjuring, magician, magic performances, elite magic club, San Diego magic club"
   ogUrl="https://www.parloursociety.org"
   ogImage="https://www.parloursociety.org/image/hero-home.jpg"
+  ogImageWidth={2000}
+  ogImageHeight={1489}
+  preloadImage={lcp.src}
   structuredData={homePageSchema}
 >
-    <section id="hero" class="hero-section hero-home">
+    <section id="hero" class="hero-section hero-home" style={`background-image: url('${lcp.src}')`}>
         <div class="hero-content">
             <h1>Where the Impossible Becomes Art</h1>
             <p>The world's most exclusive society of conjurers, illusionists, and master magicians</p>
@@ -98,6 +111,7 @@ const homePageSchema = {
     <SectionDivider type="curve" />
 
     <section id="experience-magic" class="experience-magic-section">
+        <CoverPhoto {...experienceImage} />
         <div class="container">
             <h2>The Parlour Experience</h2>
             <p class="section-intro">What awaits behind the closed doors of the world's most private magic society</p>
@@ -181,6 +195,7 @@ const homePageSchema = {
     <SectionDivider type="peaks" />
 
     <section id="library" class="library-section">
+        <CoverPhoto {...libraryImage} />
         <div class="container">
             <h2>The Vault</h2>
             <p class="library-tagline">The Vault is said to contain the largest and most closely guarded collection of magical secrets in the world — manuscripts, methods, and forbidden knowledge passed down through generations, accessible only to those who have earned their place within The Parlour.</p>

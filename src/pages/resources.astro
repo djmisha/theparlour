@@ -1,8 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
+import CoverPhoto from '../components/CoverPhoto.astro';
 import linksData from '../data/links.json';
+import { coverImage } from '../data/images';
+import heroPhoto from '../assets/images/hero-links.jpg';
 import { FiExternalLink } from 'react-icons/fi';
+
+const hero = await coverImage(heroPhoto);
 
 interface Link {
   Name: string;
@@ -43,10 +48,14 @@ const linksJSON = JSON.stringify(links);
   description="The Parlour presents the world's most comprehensive curated collection of magic resources — magicians, organizations, manufacturers, vendors, and knowledge. Assembled by San Diego's exclusive society of magic."
   keywords="magic resources, magic links, famous magicians, magic organizations, magic shops, magic manufacturers, magic books, San Diego magic, curated magic collection"
   ogUrl="https://www.parloursociety.org/resources"
-  ogImage="https://www.parloursociety.org/image/hero-links.jpg"
+  ogImage={new URL(hero.src, Astro.site).href}
+  ogImageWidth={hero.width}
+  ogImageHeight={hero.height}
+  preloadImageSrcset={hero.srcset}
 >
     <!-- Hero Section -->
-    <section class="hero-section content-hero content-hero-links">
+    <section class="hero-section content-hero">
+        <CoverPhoto {...hero} eager />
         <div class="content-container">
             <p class="links-hero-eyebrow">The Parlour Presents</p>
             <h1 class="links-page-title">The World's Most Complete Magic Resource Library</h1>

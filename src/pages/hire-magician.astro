@@ -2,6 +2,13 @@
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
 import HireMagicianForm from "../components/HireMagicianForm.astro";
+import CoverPhoto from "../components/CoverPhoto.astro";
+import { coverImage } from "../data/images";
+import heroPhoto from "../assets/images/hero-membership.jpg";
+import experiencePhoto from "../assets/images/experience.jpg";
+
+const hero = await coverImage(heroPhoto);
+const experienceImage = await coverImage(experiencePhoto);
 
 const serviceSchema = {
   "@context": "https://schema.org",
@@ -26,11 +33,15 @@ const serviceSchema = {
   description="Hire a magician in San Diego for private events, corporate gatherings, weddings, close-up magic, roaming performances, and stage shows."
   keywords="hire a magician in San Diego, San Diego magician, hire a San Diego magician, close-up magician San Diego, corporate magician San Diego, private party magician San Diego, roaming magician San Diego, stage magic show San Diego"
   ogUrl="https://www.parloursociety.org/hire-magician"
-  ogImage="https://www.parloursociety.org/image/hero-membership.jpg"
+  ogImage={new URL(hero.src, Astro.site).href}
+  ogImageWidth={hero.width}
+  ogImageHeight={hero.height}
+  preloadImageSrcset={hero.srcset}
   structuredData={serviceSchema}
   hideFooter={true}
 >
-    <section class="hero-section content-hero content-hero-membership">
+    <section class="hero-section content-hero">
+        <CoverPhoto {...hero} eager />
         <div class="content-container">
             <p class="lead">PRIVATE BOOKINGS &amp; CURATED PERFORMANCES</p>
             <h1>Hire a Magician in San Diego</h1>
@@ -103,6 +114,7 @@ const serviceSchema = {
     </section>
 
     <section id="the-parlour-standard" class="experience-magic-section">
+        <CoverPhoto {...experienceImage} />
         <div class="container">
             <h2>A Trusted San Diego Magician Booking Service</h2>
             <p class="section-intro">The Parlour standard is quiet, exacting, and personal. Every booking begins with mastery and ends with effortless execution.</p>
