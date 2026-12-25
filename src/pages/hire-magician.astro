@@ -12,6 +12,62 @@ const experienceImage = await coverImage(experiencePhoto);
 
 const hirePageUrl = "https://www.parloursociety.org/hire-magician/";
 
+const faqs = [
+  {
+    icon: "globe",
+    question: "What areas of San Diego do your performers serve?",
+    answer: "All of San Diego County, including Downtown and the Gaslamp Quarter, La Jolla, Del Mar, Coronado, North County, Rancho Santa Fe, and greater San Diego County."
+  },
+  {
+    icon: "people",
+    question: "How many guests can one close-up magician handle?",
+    answer: "One close-up magician is ideal for intimate and mid-size gatherings, moving from group to group so guests can see the work clearly. Larger rooms may call for a second performer or a parlor or stage format. Share your guest count and we will recommend the right coverage."
+  },
+  {
+    icon: "clipboard",
+    question: "How far in advance should we hire a magician in San Diego?",
+    answer: "We recommend 4 to 8 weeks for peak weekend dates. Last-minute private requests are accommodated when possible."
+  },
+  {
+    icon: "cash",
+    question: "How does pricing work when we hire a magician in San Diego?",
+    answer: "Every booking is a custom quote based on performance format, duration, and guest count. Share those details in the inquiry and we will match a performer and confirm a figure for your event."
+  },
+  {
+    icon: "stage",
+    question: "What setup or space does the venue need to provide?",
+    answer: "Close-up and roaming performances require little beyond a comfortable guest flow. Parlor and stage shows may require basic lighting, audio, and a clear performance area."
+  },
+  {
+    icon: "masks",
+    question: "Are your magicians suitable for both corporate events and weddings?",
+    answer: "Yes. Corporate events and client dinners usually favor roaming close-up or table-to-table magic. Weddings often use roaming magic during cocktail hour, with table-to-table work or a parlor show available for the reception. The right format depends on the timeline, venue, and whether guests are standing or seated."
+  }
+];
+
+const testimonials = [
+  {
+    quote: "He walked around doing close-up magic during dinner and I watched our CFO—who never smiles—absolutely lose it when a card appeared in his wallet. Everyone kept asking how he did it.",
+    name: "David Chen",
+    detail: "Biotech Innovations SD · Corporate Event"
+  },
+  {
+    quote: "My aunt called me the next day just to talk about him—she made him repeat a trick three times and still couldn't figure it out. Our guests are still bringing it up months later. Totally worth it.",
+    name: "Rachel & Tom",
+    detail: "Wedding"
+  },
+  {
+    quote: "I was skeptical about hiring a magician for our client appreciation dinner, but our VP insisted. One of our newer clients said it was the best corporate event he'd been to. Definitely hiring him again.",
+    name: "Jennifer M.",
+    detail: "Pacific Coast Ventures · Corporate Event"
+  },
+  {
+    quote: "I'm not usually into magic but this guy is legit—he did this thing with my wedding ring that I still can't explain. Our photographer got some great shots of people's reactions. Made the cocktail hour way more fun than just standing around.",
+    name: "Mike S.",
+    detail: "Wedding"
+  }
+];
+
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -52,39 +108,21 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "url": hirePageUrl,
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How far in advance should we hire a magician in San Diego?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We recommend 4 to 8 weeks for peak weekend dates. Last-minute private requests are accommodated when possible."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What areas of San Diego do your performers serve?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "All of San Diego County, including La Jolla, Del Mar, Coronado, Downtown and the Gaslamp Quarter, Rancho Santa Fe, and North County."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does the venue need to provide?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Close-up and roaming performances require little beyond a comfortable guest flow. Parlor and stage shows may require basic lighting, audio, and a clear performance area."
-      }
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
     }
-  ]
+  }))
 };
 ---
 
 <Layout
   title="Hire a Magician in San Diego | Close-Up, Corporate, Weddings"
   description="Hire a magician in San Diego for corporate events, weddings, and private parties. Close-up, roaming, and stage magic from vetted San Diego magicians."
-  keywords="hire a magician in San Diego, San Diego magician, hire a San Diego magician, close-up magician San Diego, corporate magician San Diego, private party magician San Diego, roaming magician San Diego, stage magic show San Diego"
+  keywords="hire a magician in San Diego, San Diego magician, hire a San Diego magician, close-up magician San Diego, corporate magician San Diego, private party magician San Diego, roaming magician San Diego, stage magic show San Diego, wedding magician San Diego"
   ogUrl="https://www.parloursociety.org/hire-magician/"
   ogImage={new URL(hero.src, Astro.site).href}
   ogImageWidth={hero.width}
@@ -143,26 +181,29 @@ const faqSchema = {
         </div>
     </section>
 
-    <section id="event-types" class="magic-arts-section">
-        <div class="container">
-            <h2>Private Party and Corporate Event Magicians in San Diego</h2>
-            <p class="section-intro">Curated for distinguished occasions, from executive gatherings to private estates and celebrations shaped around the host.</p>
-            <div class="art-forms-container">
-                <div class="art-form">
-                    <div class="art-icon"><Icon name="people" size={36} /></div>
-                    <h3>Corporate Galas &amp; Executive Retreats</h3>
-                    <p>Sophisticated entertainment that leaves clients and leadership talking long after the final toast.</p>
-                </div>
-                <div class="art-form">
-                    <div class="art-icon"><Icon name="crown" size={36} /></div>
-                    <h3>Private Estates &amp; Milestone Celebrations</h3>
-                    <p>Salon-style parlor performances crafted for birthdays, anniversaries, and intimate dinner parties.</p>
-                </div>
-                <div class="art-form">
-                    <div class="art-icon"><Icon name="masks" size={36} /></div>
-                    <h3>Luxury Weddings &amp; Rehearsal Dinners</h3>
-                    <p>Seamless cocktail-hour roaming magic that unites guests between ceremony and reception.</p>
-                </div>
+    <section id="event-types" class="content-info hire-event-section">
+        <div class="content-container">
+            <h2>Corporate, Wedding, and Private Party Magicians in San Diego</h2>
+            <p class="hire-section-lead">The right format follows the room. A close-up magician, a roaming performer, or a parlor show each serves a different San Diego gathering, from a Gaslamp client dinner to a Coronado reception.</p>
+            <div class="hire-event-stack">
+                <article class="content-details-card hire-event-card">
+                    <h3>Corporate Events &amp; Client Dinners</h3>
+                    <p>For corporate events and client dinners, roaming close-up magic is usually the strongest format. A magician can move through a Downtown or Gaslamp reception without pausing the room, giving guests a shared moment and an easy conversation afterward.</p>
+                    <p>Table-to-table close-up suits seated dinners in La Jolla or Del Mar, where the work happens inches from each guest. A parlor or stage show fits a program with a seated audience, such as an awards evening or a company gathering that wants one shared finale.</p>
+                    <p><em>The room stays in motion. The wonder stays close.</em></p>
+                </article>
+                <article class="content-details-card hire-event-card">
+                    <h3>Weddings: Cocktail Hour &amp; Receptions</h3>
+                    <p>Wedding cocktail hour is where roaming magic earns its place. While photographs are taken, guests in Coronado, Del Mar, or Rancho Santa Fe have something to gather around besides the bar.</p>
+                    <p>Table-to-table close-up can continue through dinner if the timeline allows. A parlor show works when the couple wants a single featured performance after the meal, with guests seated and the room turned toward one performer.</p>
+                    <p><em>Between ceremony and reception, the evening needs a pulse.</em></p>
+                </article>
+                <article class="content-details-card hire-event-card">
+                    <h3>Private Parties &amp; Milestone Gatherings</h3>
+                    <p>Private parties and milestone gatherings often favor close-up and parlor formats. An estate dinner in La Jolla or a North County anniversary can hold table magic without a stage.</p>
+                    <p>For a larger birthday or family celebration anywhere in greater San Diego County, a parlor show gives the whole room one shared experience. Roaming magic still works when guests are standing and circulating.</p>
+                    <p><em>The occasion is personal. The performance should be as well.</em></p>
+                </article>
             </div>
         </div>
     </section>
@@ -201,28 +242,67 @@ const faqSchema = {
         </div>
     </section>
 
-    <section id="booking-faq" class="magic-arts-section">
+    <section id="guest-remarks" class="magic-arts-section hire-testimonials-section">
+        <div class="container">
+            <h2>What Hosts Remember</h2>
+            <p class="section-intro">These remarks come from recent San Diego corporate events and weddings. They are shared here so planners can hear the evening in a guest's own words.</p>
+            <div class="hire-testimonial-grid">
+                {testimonials.map((item) => (
+                    <figure class="hire-testimonial-card">
+                        <blockquote>
+                            <p>“{item.quote}”</p>
+                        </blockquote>
+                        <figcaption>
+                            <cite>{item.name}</cite>
+                            <span>{item.detail}</span>
+                        </figcaption>
+                    </figure>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section id="booking-faq" class="magic-arts-section hire-faq-section">
         <div class="container">
             <h2>San Diego Magician Booking FAQ</h2>
-            <p class="section-intro">The practical details matter. Our booking inquiries and frequently asked questions help the evening unfold with ease.</p>
-            <div class="art-forms-container">
-                <div class="art-form">
-                    <div class="art-icon"><Icon name="clipboard" size={36} /></div>
-                    <h3>How far in advance should we hire a magician in San Diego?</h3>
-                    <p>We recommend 4 to 8 weeks for peak weekend dates. Last-minute private requests are accommodated when possible.</p>
-                </div>
-                <div class="art-form">
-                    <div class="art-icon"><Icon name="globe" size={36} /></div>
-                    <h3>What areas of San Diego do your performers serve?</h3>
-                    <p>All of San Diego County, including La Jolla, Del Mar, Coronado, Downtown and the Gaslamp Quarter, Rancho Santa Fe, and North County.</p>
-                </div>
-                <div class="art-form">
-                    <div class="art-icon"><Icon name="stage" size={36} /></div>
-                    <h3>What does the venue need to provide?</h3>
-                    <p>Close-up and roaming performances require little beyond a comfortable guest flow. Parlor and stage shows may require basic lighting, audio, and a clear performance area.</p>
-                </div>
+            <p class="section-intro">The practical details matter. These answers help event planners match format, timing, and venue before the inquiry is sent.</p>
+            <div class="hire-faq-list">
+                {faqs.map((faq) => (
+                    <article class="hire-faq-item">
+                        <div class="art-icon"><Icon name={faq.icon} size={28} /></div>
+                        <div>
+                            <h3>{faq.question}</h3>
+                            <p>{faq.answer}</p>
+                        </div>
+                    </article>
+                ))}
             </div>
             <p class="section-intro">Return to <a href="/">the society home</a>, or continue to <a href="/learn/">magic lessons in San Diego</a> and <a href="/resources/">the resource library</a>.</p>
+        </div>
+    </section>
+
+    <section id="how-booking-works" class="content-info hire-booking-section">
+        <div class="content-container">
+            <h2>How Booking Works</h2>
+            <p class="hire-section-lead">Three short steps stand between your date and a San Diego magician matched to the room.</p>
+            <ol class="hire-booking-steps">
+                <li class="hire-booking-step">
+                    <span class="hire-step-icon"><Icon name="step-1" size={36} /></span>
+                    <h3>Share the evening</h3>
+                    <p>Share your date, venue, and guest count, along with the kind of gathering you are hosting.</p>
+                </li>
+                <li class="hire-booking-step">
+                    <span class="hire-step-icon"><Icon name="step-2" size={36} /></span>
+                    <h3>Meet the match</h3>
+                    <p>We match you with a vetted San Diego magician suited to your event, format, and atmosphere.</p>
+                </li>
+                <li class="hire-booking-step">
+                    <span class="hire-step-icon"><Icon name="step-3" size={36} /></span>
+                    <h3>Confirm and host</h3>
+                    <p>Confirm the details, then enjoy an unforgettable event while the performer holds the room.</p>
+                </li>
+            </ol>
+            <p class="content-mt-medium cta-mobile-center hire-booking-cta"><a href="#inquire" class="content-btn">Request a Performer</a></p>
         </div>
     </section>
 
