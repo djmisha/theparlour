@@ -27,7 +27,7 @@ const useNetlify = !endpoint;
 
 <section class="conservatory-intent" id={id} data-conservatory-intent>
     <div class="conservatory-intent__panel">
-        <h3 class="conservatory-intent__heading">{heading}</h3>
+        <p class="conservatory-intent__heading">{heading}</p>
         <p class="conservatory-intent__lead">{lead}</p>
 
         <form
@@ -144,7 +144,7 @@ const useNetlify = !endpoint;
         border-radius: 10px;
     }
 
-    .conservatory-intent__heading {
+    .conservatory-intent .conservatory-intent__heading {
         margin: 0 0 0.6rem;
         color: var(--color-gold, #c9a959);
         font-family: var(--font-heading, "Cormorant Garamond"), serif;
@@ -154,7 +154,7 @@ const useNetlify = !endpoint;
         text-align: center;
     }
 
-    .conservatory-intent__lead {
+    .conservatory-intent .conservatory-intent__lead {
         margin: 0 0 1.4rem;
         color: var(--color-text-secondary, #a09c94);
         font-size: 1.05rem;
