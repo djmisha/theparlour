@@ -105,11 +105,32 @@
         var parser = new DOMParser();
         var doc = parser.parseFromString(html, "text/html");
 
+        // Bring over page-specific stylesheets that the current document has not loaded.
+        doc.querySelectorAll('link[rel="stylesheet"]').forEach(function (link) {
+          var href = link.getAttribute("href");
+          if (!href) return;
+          if (document.querySelector('link[rel="stylesheet"][href="' + href + '"]')) return;
+          var newLink = document.createElement("link");
+          newLink.rel = "stylesheet";
+          newLink.href = href;
+          document.head.appendChild(newLink);
+        });
+
         // Swap <main> content
         var newMain = doc.querySelector("main");
         var currentMain = document.querySelector("main");
         if (newMain && currentMain) {
           currentMain.innerHTML = newMain.innerHTML;
+          // innerHTML does not execute scripts; re-create them so page components can bind.
+          currentMain.querySelectorAll("script").forEach(function (oldScript) {
+            var newScript = document.createElement("script");
+            for (var i = 0; i < oldScript.attributes.length; i++) {
+              var attr = oldScript.attributes[i];
+              newScript.setAttribute(attr.name, attr.value);
+            }
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+          });
         }
 
         // Update <title>

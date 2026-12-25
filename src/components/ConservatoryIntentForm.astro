@@ -1,0 +1,514 @@
+---
+interface Props {
+  endpoint?: string;
+  heading?: string;
+  lead?: string;
+  id?: string;
+  turnstileSiteKey?: string;
+}
+
+const {
+  endpoint,
+  heading = "Declare Your Intent",
+  lead = "If the craft calls to you, make yourself known. Those who declare their intent now will be first to receive word when a new session opens.",
+  id = "conservatory-intent",
+  turnstileSiteKey,
+} = Astro.props;
+
+const formId = `${id}-form`;
+const nameId = `${id}-name`;
+const emailId = `${id}-email`;
+const intentId = `${id}-intent`;
+const honeypotId = `${id}-bot-field`;
+const responseId = `${id}-response`;
+const submitId = `${id}-submit`;
+const useNetlify = !endpoint;
+---
+
+<section class="conservatory-intent" id={id} data-conservatory-intent>
+    <div class="conservatory-intent__panel">
+        <h3 class="conservatory-intent__heading">{heading}</h3>
+        <p class="conservatory-intent__lead">{lead}</p>
+
+        <form
+            id={formId}
+            class="conservatory-intent__form"
+            method="POST"
+            name="conservatory-intent"
+            data-conservatory-intent-form
+            data-endpoint={endpoint}
+            data-netlify={useNetlify ? "true" : undefined}
+            data-netlify-honeypot={useNetlify ? "bot-field" : undefined}
+            netlify-honeypot={useNetlify ? "bot-field" : undefined}
+            novalidate
+        >
+            {useNetlify && <input type="hidden" name="form-name" value="conservatory-intent" />}
+
+            <div class="conservatory-intent__group">
+                <label for={nameId}>Name</label>
+                <input
+                    type="text"
+                    id={nameId}
+                    name="name"
+                    autocomplete="name"
+                    required
+                    aria-required="true"
+                    aria-describedby={`${nameId}-error`}
+                />
+                <span class="conservatory-intent__error" id={`${nameId}-error`} data-error-for="name"></span>
+            </div>
+
+            <div class="conservatory-intent__group">
+                <label for={emailId}>Email</label>
+                <input
+                    type="email"
+                    id={emailId}
+                    name="email"
+                    autocomplete="email"
+                    required
+                    aria-required="true"
+                    aria-describedby={`${emailId}-error`}
+                />
+                <span class="conservatory-intent__error" id={`${emailId}-error`} data-error-for="email"></span>
+            </div>
+
+            <div class="conservatory-intent__group">
+                <label for={intentId}>What moment of wonder brought you here, and what do you hope to master?</label>
+                <textarea
+                    id={intentId}
+                    name="intent"
+                    rows="5"
+                    required
+                    aria-required="true"
+                    aria-describedby={`${intentId}-error`}
+                ></textarea>
+                <span class="conservatory-intent__error" id={`${intentId}-error`} data-error-for="intent"></span>
+            </div>
+
+            <div class="conservatory-intent__honeypot" aria-hidden="true">
+                <label for={honeypotId}>Leave this field empty</label>
+                <input
+                    type="text"
+                    id={honeypotId}
+                    name="bot-field"
+                    tabindex="-1"
+                    autocomplete="off"
+                />
+            </div>
+
+            {turnstileSiteKey && (
+                <div
+                    class="cf-turnstile conservatory-intent__turnstile"
+                    data-sitekey={turnstileSiteKey}
+                    data-theme="dark"
+                ></div>
+            )}
+
+            <div class="conservatory-intent__submit">
+                <button type="submit" class="conservatory-intent__button" id={submitId}>
+                    Declare My Intent
+                </button>
+            </div>
+        </form>
+
+        <div
+            id={responseId}
+            class="conservatory-intent__response"
+            data-conservatory-intent-response
+            role="status"
+            aria-live="polite"
+            hidden
+        >
+            <p></p>
+        </div>
+    </div>
+</section>
+
+{turnstileSiteKey && (
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+)}
+
+<style>
+    .conservatory-intent {
+        width: 100%;
+        margin-top: 1.75rem;
+        text-align: left;
+    }
+
+    .conservatory-intent__panel {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 1.75rem 1.5rem 1.5rem;
+        background-color: rgba(25, 25, 25, 0.72);
+        border: 1px solid var(--color-border, #2a2a2a);
+        border-radius: 10px;
+    }
+
+    .conservatory-intent__heading {
+        margin: 0 0 0.6rem;
+        color: var(--color-gold, #c9a959);
+        font-family: var(--font-heading, "Cormorant Garamond"), serif;
+        font-size: 1.85rem;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .conservatory-intent__lead {
+        margin: 0 0 1.4rem;
+        color: var(--color-text-secondary, #a09c94);
+        font-size: 1.05rem;
+        line-height: 1.55;
+        text-align: center;
+    }
+
+    .conservatory-intent__form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+    }
+
+    .conservatory-intent__group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .conservatory-intent__group label {
+        margin-bottom: 0.45rem;
+        color: var(--color-gold, #c9a959);
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    .conservatory-intent__group input,
+    .conservatory-intent__group textarea {
+        width: 100%;
+        padding: 12px 15px;
+        color: #fff;
+        background-color: var(--color-bg-card, #141414);
+        border: 1px solid #444;
+        border-radius: 6px;
+        font-family: var(--font-body, "EB Garamond"), serif;
+        font-size: 1rem;
+        line-height: 1.45;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .conservatory-intent__group textarea {
+        min-height: 8.5rem;
+        resize: vertical;
+    }
+
+    .conservatory-intent__group input:focus,
+    .conservatory-intent__group textarea:focus {
+        outline: none;
+        border-color: var(--color-gold, #c9a959);
+        box-shadow: 0 0 0 2px rgba(201, 169, 89, 0.35);
+    }
+
+    .conservatory-intent__group input:focus-visible,
+    .conservatory-intent__group textarea:focus-visible,
+    .conservatory-intent__button:focus-visible {
+        outline: 2px solid var(--color-gold, #c9a959);
+        outline-offset: 2px;
+    }
+
+    .conservatory-intent__group input.error,
+    .conservatory-intent__group textarea.error {
+        border: 2px solid #c62828;
+        box-shadow: 0 0 5px rgba(198, 40, 40, 0.3);
+    }
+
+    .conservatory-intent__error {
+        display: block;
+        min-height: 1.15rem;
+        margin-top: 0.3rem;
+        color: #f0a0a0;
+        font-size: 0.92rem;
+        font-weight: 500;
+    }
+
+    .conservatory-intent__honeypot {
+        position: absolute;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+
+    .conservatory-intent__turnstile {
+        display: flex;
+        justify-content: center;
+    }
+
+    .conservatory-intent__submit {
+        margin-top: 0.25rem;
+        text-align: center;
+    }
+
+    .conservatory-intent__button {
+        display: inline-block;
+        padding: 12px 36px;
+        color: var(--color-gold, #c9a959);
+        background: transparent;
+        border: 1px solid var(--color-gold, #c9a959);
+        border-radius: 0;
+        font-family: var(--font-display, "Cinzel"), serif;
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .conservatory-intent__button:hover:not(:disabled) {
+        color: var(--color-bg-primary, #0a0a0a);
+        background-color: var(--color-gold, #c9a959);
+        transform: translateY(-2px);
+    }
+
+    .conservatory-intent__button:disabled {
+        opacity: 0.7;
+        cursor: wait;
+        transform: none;
+    }
+
+    .conservatory-intent__response {
+        margin-top: 1.1rem;
+        padding: 15px;
+        border-radius: 6px;
+        text-align: center;
+    }
+
+    .conservatory-intent__response[hidden] {
+        display: none;
+    }
+
+    .conservatory-intent__response p {
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.5;
+    }
+
+    .conservatory-intent__response.is-success {
+        color: #8fdf93;
+        background-color: rgba(46, 125, 50, 0.2);
+        border: 1px solid rgba(46, 125, 50, 0.35);
+    }
+
+    .conservatory-intent__response.is-error {
+        color: #ff8a80;
+        background-color: rgba(198, 40, 40, 0.2);
+        border: 1px solid rgba(198, 40, 40, 0.35);
+    }
+
+    @media (max-width: 768px) {
+        .conservatory-intent__panel {
+            padding: 1.35rem 1rem 1.2rem;
+        }
+
+        .conservatory-intent__heading {
+            font-size: 1.55rem;
+        }
+
+        .conservatory-intent__button {
+            width: 100%;
+        }
+    }
+</style>
+
+<script is:inline>
+    (function () {
+        var FORM_SELECTOR = "form[data-conservatory-intent-form]";
+        var BOUND_ATTR = "data-conservatory-intent-bound";
+        var SUCCESS_COPY =
+            "Your declaration of intent has been recorded. When the Conservatory next opens its gates, you will be among the first to receive word. The path awaits.";
+        var ERROR_COPY = "The declaration could not be recorded. Please try again in a little while.";
+        var SUBMIT_LABEL = "Declare My Intent";
+
+        function validEmail(value) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        }
+
+        function setFieldError(form, fieldName, message) {
+            var input = form.querySelector('[name="' + fieldName + '"]');
+            var error = form.querySelector('[data-error-for="' + fieldName + '"]');
+            if (error) error.textContent = message || "";
+            if (input) {
+                input.classList.toggle("error", Boolean(message));
+                input.setAttribute("aria-invalid", message ? "true" : "false");
+            }
+            return Boolean(message);
+        }
+
+        function showResponse(form, kind, message) {
+            var root = form.closest("[data-conservatory-intent]") || form.parentNode;
+            var response = root.querySelector("[data-conservatory-intent-response]");
+            if (!response) return;
+            var paragraph = response.querySelector("p");
+            response.hidden = false;
+            response.classList.toggle("is-success", kind === "success");
+            response.classList.toggle("is-error", kind === "error");
+            if (paragraph) paragraph.textContent = message;
+        }
+
+        function hideResponse(form) {
+            var root = form.closest("[data-conservatory-intent]") || form.parentNode;
+            var response = root.querySelector("[data-conservatory-intent-response]");
+            if (!response) return;
+            response.hidden = true;
+            response.classList.remove("is-success", "is-error");
+            var paragraph = response.querySelector("p");
+            if (paragraph) paragraph.textContent = "";
+        }
+
+        function setSubmitting(form, isSubmitting) {
+            var button = form.querySelector('[type="submit"]');
+            if (!button) return;
+            button.disabled = isSubmitting;
+            button.textContent = isSubmitting ? "Recording..." : SUBMIT_LABEL;
+        }
+
+        function validate(form) {
+            var name = (form.querySelector('[name="name"]') || {}).value || "";
+            var email = (form.querySelector('[name="email"]') || {}).value || "";
+            var intent = (form.querySelector('[name="intent"]') || {}).value || "";
+            var hasError = false;
+
+            hasError = setFieldError(form, "name", name.trim() ? "" : "Name is required") || hasError;
+            hasError =
+                setFieldError(
+                    form,
+                    "email",
+                    !email.trim()
+                        ? "Email is required"
+                        : !validEmail(email.trim())
+                          ? "Please enter a valid email address"
+                          : ""
+                ) || hasError;
+            hasError =
+                setFieldError(form, "intent", intent.trim() ? "" : "Please share the moment that brought you here") ||
+                hasError;
+
+            return !hasError;
+        }
+
+        function turnstileToken(form) {
+            var field = form.querySelector('[name="cf-turnstile-response"]');
+            return field && field.value ? field.value : "";
+        }
+
+        function submitNetlify(form) {
+            return fetch("/__forms.html", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams(new FormData(form)).toString(),
+            });
+        }
+
+        function submitEndpoint(form, endpoint) {
+            var payload = {
+                name: (form.querySelector('[name="name"]') || {}).value || "",
+                email: (form.querySelector('[name="email"]') || {}).value || "",
+                intent: (form.querySelector('[name="intent"]') || {}).value || "",
+            };
+            var token = turnstileToken(form);
+            if (token) payload["cf-turnstile-response"] = token;
+
+            return fetch(endpoint, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                },
+                body: JSON.stringify(payload),
+            });
+        }
+
+        function handleSubmit(form) {
+            if (form.getAttribute("data-conservatory-intent-submitting") === "true") return;
+
+            hideResponse(form);
+            if (!validate(form)) return;
+
+            var honeypot = form.querySelector('[name="bot-field"]');
+            if (honeypot && honeypot.value) {
+                form.reset();
+                showResponse(form, "success", SUCCESS_COPY);
+                return;
+            }
+
+            if (form.querySelector(".cf-turnstile") && !turnstileToken(form)) {
+                showResponse(form, "error", "Please complete the verification before declaring your intent.");
+                return;
+            }
+
+            form.setAttribute("data-conservatory-intent-submitting", "true");
+            setSubmitting(form, true);
+
+            var endpoint = (form.getAttribute("data-endpoint") || "").trim();
+            var request = endpoint ? submitEndpoint(form, endpoint) : submitNetlify(form);
+
+            request
+                .then(function (response) {
+                    form.removeAttribute("data-conservatory-intent-submitting");
+                    setSubmitting(form, false);
+                    if (response.ok) {
+                        form.reset();
+                        showResponse(form, "success", SUCCESS_COPY);
+                    } else {
+                        showResponse(form, "error", ERROR_COPY);
+                    }
+                })
+                .catch(function () {
+                    form.removeAttribute("data-conservatory-intent-submitting");
+                    setSubmitting(form, false);
+                    showResponse(form, "error", ERROR_COPY);
+                });
+        }
+
+        function bindForm(form) {
+            if (!form || form.getAttribute(BOUND_ATTR) === "true") return;
+            form.setAttribute(BOUND_ATTR, "true");
+        }
+
+        function initAll() {
+            var forms = document.querySelectorAll(FORM_SELECTOR);
+            for (var i = 0; i < forms.length; i++) bindForm(forms[i]);
+        }
+
+        if (!window.__conservatoryIntentDelegated) {
+            window.__conservatoryIntentDelegated = true;
+            document.addEventListener(
+                "submit",
+                function (event) {
+                    var form = event.target;
+                    if (!form || !form.matches || !form.matches(FORM_SELECTOR)) return;
+                    event.preventDefault();
+                    bindForm(form);
+                    handleSubmit(form);
+                },
+                true
+            );
+        }
+
+        if (!window.__conservatoryIntentObserver && window.MutationObserver) {
+            var main = document.querySelector("main");
+            if (main) {
+                window.__conservatoryIntentObserver = new MutationObserver(function () {
+                    initAll();
+                });
+                window.__conservatoryIntentObserver.observe(main, { childList: true, subtree: true });
+            }
+        }
+
+        window.setupConservatoryIntentForm = initAll;
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initAll);
+        } else {
+            initAll();
+        }
+    })();
+</script>
