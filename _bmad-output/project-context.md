@@ -38,6 +38,7 @@ _This file contains critical rules and patterns that AI agents must follow when 
 - TypeScript baseline: extends `astro/tsconfigs/base`.
 - Astro site config:
 	- `site`: `https://www.parloursociety.org`
+	- `trailingSlash`: `'always'` so canonicals, sitemap URLs, and internal links match Netlify's trailing-slash redirects
 	- integrations: `react()` and `sitemap()`
 - Styling and browser scripts:
 	- Plain global CSS under `src/styles/`, imported from `src/layouts/Layout.astro` in cascade order: tokens, styles, responsive, content-styles, transitions, dynamic-styles. Vite emits one hashed stylesheet.

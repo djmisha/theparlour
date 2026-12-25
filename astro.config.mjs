@@ -3,12 +3,15 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  trailingSlash: 'never',
+  trailingSlash: 'always',
   compressHTML: true,
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.includes('/effects/'),
+      filter: (page) => {
+        const pathname = new URL(page).pathname.replace(/\/+$/, '') || '/';
+        return pathname !== '/effects';
+      },
     }),
   ],
   site: 'https://www.parloursociety.org',
