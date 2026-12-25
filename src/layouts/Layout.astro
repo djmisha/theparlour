@@ -20,7 +20,7 @@ import '../styles/responsive.css';
 import '../styles/content-styles.css';
 import '../styles/transitions.css';
 import '../styles/dynamic-styles.css';
-import { SITE_URL, toCanonicalUrl } from '../utils/seo';
+import { SITE_URL, breadcrumbSchema, toCanonicalUrl } from '../utils/seo';
 
 interface Props {
   title: string;
@@ -37,6 +37,7 @@ interface Props {
   noindex?: boolean;
   structuredData?: object | object[];
   hideFooter?: boolean;
+  breadcrumbName?: string;
 }
 
 const DEFAULT_OG_IMAGE = `${SITE_URL}/image/hero-home.jpg`;
@@ -56,6 +57,7 @@ const {
   noindex = false,
   structuredData,
   hideFooter = false,
+  breadcrumbName,
 } = Astro.props;
 
 const currentYear = new Date().getFullYear();
@@ -67,11 +69,11 @@ const canonicalUrl = toCanonicalUrl(ogUrl);
 // Base Organization structured data included on every page
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": ["Organization", "SportsOrganization"],
+  "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
   "name": "The Parlour",
   "alternateName": "The Parlour — The World's Most Exclusive Society of Magic",
-  "url": SITE_URL,
+  "url": `${SITE_URL}/`,
   "logo": {
     "@type": "ImageObject",
     "url": `${SITE_URL}/image/favicon.svg`
@@ -85,35 +87,27 @@ const organizationSchema = {
   "areaServed": {
     "@type": "City",
     "name": "San Diego"
-  },
-  "sameAs": [
-    SITE_URL
-  ]
+  }
 };
 
 const webSiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
-  "url": SITE_URL,
+  "url": `${SITE_URL}/`,
   "name": "The Parlour",
   "description": "The World's Most Exclusive Society of Magic",
   "publisher": {
     "@id": `${SITE_URL}/#organization`
-  },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": `${SITE_URL}/resources?q={search_term_string}`
-    },
-    "query-input": "required name=search_term_string"
   }
 };
+
+const pageBreadcrumb = noindex ? null : breadcrumbSchema(Astro.url.pathname, breadcrumbName);
 
 const allStructuredData = [
   organizationSchema,
   webSiteSchema,
+  ...(pageBreadcrumb ? [pageBreadcrumb] : []),
   ...(structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]) : [])
 ];
 ---

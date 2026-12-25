@@ -10,20 +10,74 @@ import experiencePhoto from "../assets/images/experience.jpg";
 const hero = await coverImage(heroPhoto);
 const experienceImage = await coverImage(experiencePhoto);
 
+const hirePageUrl = "https://www.parloursociety.org/hire-magician/";
+
 const serviceSchema = {
   "@context": "https://schema.org",
-  "@type": ["Service", "EntertainmentBusiness"],
-  "@id": "https://www.parloursociety.org/hire-magician",
+  "@type": "Service",
+  "@id": `${hirePageUrl}#service`,
   "name": "Hire a Magician in San Diego",
-  "description": "Curated close-up, roaming, and stage magic performances by accomplished San Diego magicians.",
-  "url": "https://www.parloursociety.org/hire-magician",
-  "areaServed": [
-    { "@type": "City", "name": "San Diego" },
-    { "@type": "AdministrativeArea", "name": "San Diego County" }
+  "description": "Hire a magician in San Diego for corporate events, weddings, and private parties. Close-up, roaming, and stage magic from vetted San Diego magicians.",
+  "url": hirePageUrl,
+  "serviceType": [
+    "Close-up magic",
+    "Roaming magic",
+    "Stage magic"
   ],
+  "category": [
+    "Corporate events",
+    "Weddings",
+    "Private parties"
+  ],
+  "areaServed": "San Diego County, CA",
   "provider": {
     "@id": "https://www.parloursociety.org/#organization"
   }
+};
+
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": ["ProfessionalService", "EntertainmentBusiness"],
+  "@id": `${hirePageUrl}#business`,
+  "name": "Hire a Magician in San Diego",
+  "description": "San Diego magicians for corporate events, weddings, and private parties, offering close-up, roaming, and stage magic.",
+  "url": hirePageUrl,
+  "areaServed": "San Diego County, CA",
+  "parentOrganization": {
+    "@id": "https://www.parloursociety.org/#organization"
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": hirePageUrl,
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How far in advance should we hire a magician in San Diego?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We recommend 4 to 8 weeks for peak weekend dates. Last-minute private requests are accommodated when possible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What areas of San Diego do your performers serve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All of San Diego County, including La Jolla, Del Mar, Coronado, Downtown and the Gaslamp Quarter, Rancho Santa Fe, and North County."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the venue need to provide?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Close-up and roaming performances require little beyond a comfortable guest flow. Parlor and stage shows may require basic lighting, audio, and a clear performance area."
+      }
+    }
+  ]
 };
 ---
 
@@ -36,7 +90,7 @@ const serviceSchema = {
   ogImageWidth={hero.width}
   ogImageHeight={hero.height}
   preloadImageSrcset={hero.srcset}
-  structuredData={serviceSchema}
+  structuredData={[serviceSchema, businessSchema, faqSchema]}
   hideFooter={true}
 >
     <section class="hero-section content-hero">
