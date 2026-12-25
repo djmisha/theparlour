@@ -117,6 +117,13 @@
     border-radius: 2px;
 }
 
+@media (max-width: 768px) {
+    .content-details-card h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
 .content-details-card p {
     color: var(--color-text-primary, #f0ece2);
     font-size: 1.25rem;
@@ -614,7 +621,7 @@
     }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 768px) {
     .content-details-card {
         margin-bottom: 30px;
     }
