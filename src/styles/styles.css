@@ -15,6 +15,12 @@ a {
   color: var(--color-text-primary, #f0ece2);
 }
 
+main p a:not(.btn):not(.content-btn) {
+  color: var(--color-gold, #c9a959);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 h1, h2, h3, h4, h5 {
   font-weight: 400;
   font-family: var(--font-heading, 'Cormorant Garamond'), serif;
@@ -60,7 +66,7 @@ p {
     text-decoration: none;
 }
 
-.logo h1 {
+.logo .logo-name {
     font-family: var(--font-display, 'Cinzel'), serif;
     font-size: 1.8rem;
     margin: 0;

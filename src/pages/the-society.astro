@@ -10,10 +10,10 @@ const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
-  title="The Society | The Parlour — The World's Most Exclusive Society of Magic"
-  description="Discover The Parlour — the world's most exclusive private society of magicians. An invitation-only collective dedicated to the mastery of sleight of hand, conjury, and the performing arts of illusion."
+  title="San Diego Magic Society | History & Philosophy"
+  description="Meet San Diego's invitation-only magic society: its history, philosophy, and the practitioners who keep the art of magic alive."
   keywords="magic society, exclusive magician club, private magic club, magic history, conjuring arts, sleight of hand masters, magicians"
-  ogUrl="https://www.parloursociety.org/the-society"
+  ogUrl="https://www.parloursociety.org/the-society/"
   ogImage={new URL(hero.src, Astro.site).href}
   ogImageWidth={hero.width}
   ogImageHeight={hero.height}
@@ -21,7 +21,7 @@ const hero = await coverImage(heroPhoto);
 >
     <!-- Hero Section -->
     <section class="hero-section content-hero">
-        <CoverPhoto {...hero} eager />
+        <CoverPhoto {...hero} eager alt="A close view of an open mechanical pocket watch" />
         <div class="content-container">
             <h1>The Society</h1>
             <p class="lead">Where the impossible becomes art</p>
@@ -164,7 +164,7 @@ const hero = await coverImage(heroPhoto);
                         <div class="members">
                             <h3>What Membership Offers</h3>
                             <p>When you are granted admission to The Parlour, you enter a world that few ever see — a private society of the world's most accomplished magicians, dedicated to the pursuit of perfection in the conjuring arts.</p>
-                            <p>Our members enjoy private gatherings, exclusive master classes, access to one of the most comprehensive magic libraries in the country, and the camaraderie of fellow artisans who share their unwavering commitment to excellence.</p>
+                            <p>Our members enjoy private <a href="/gatherings/">gatherings</a>, exclusive master classes, access to one of the most comprehensive magic libraries in the country, and the camaraderie of fellow artisans who share their unwavering commitment to excellence.</p>
                         </div>
                     </div>
                 </div>
@@ -173,7 +173,7 @@ const hero = await coverImage(heroPhoto);
                     <div>
                         <h3>Ready to Petition?</h3>
                         <p>Admission to The Parlour is by invitation or formal petition. Prospective members must demonstrate genuine skill, dedication to the craft, and alignment with our values.</p>
-                        <p>A referral from a current member strengthens your petition, though it is not required. All petitions are reviewed by our Council.</p>
+                        <p>A referral from a current member strengthens your petition, though it is not required. All petitions are reviewed by our Council. The full admission path is set out on the <a href="/membership/">membership</a> page. Hosts seeking a performer may also <a href="/hire-magician/">hire a magician in San Diego</a>.</p>
                         <a href="#" class="content-btn content-mt-medium open-contact-form">Request an Invitation</a>
                     </div>
                   </div>

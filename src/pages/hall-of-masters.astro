@@ -11,10 +11,10 @@ const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
-  title="Hall of Masters | The Parlour — The World's Most Exclusive Society of Magic"
-  description="The Hall of Masters — honoring those who have elevated the art to its highest form. Discover the distinguished leaders and laureates of The Parlour."
+  title="Hall of Masters | Honored San Diego Magicians"
+  description="The Hall of Masters honors past presidents, members and performers of the year, and contest winners of San Diego's magic society."
   keywords="magic, exclusive magic club, private magic society, magic awards, magic masters"
-  ogUrl="https://www.parloursociety.org/hall-of-masters"
+  ogUrl="https://www.parloursociety.org/hall-of-masters/"
   ogImage={new URL(hero.src, Astro.site).href}
   ogImageWidth={hero.width}
   ogImageHeight={hero.height}
@@ -22,7 +22,7 @@ const hero = await coverImage(heroPhoto);
 >
     <!-- Hero Section -->
     <section class="hero-section content-hero">
-        <CoverPhoto {...hero} eager />
+        <CoverPhoto {...hero} eager alt="An hourglass with blue sand standing on stone" />
         <div class="content-container">
             <h1>Hall of Masters</h1>
             <p class="lead">Those who have elevated the art to its highest form</p>

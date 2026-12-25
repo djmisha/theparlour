@@ -20,6 +20,7 @@ import '../styles/responsive.css';
 import '../styles/content-styles.css';
 import '../styles/transitions.css';
 import '../styles/dynamic-styles.css';
+import { SITE_URL, breadcrumbSchema, toCanonicalUrl } from '../utils/seo';
 
 interface Props {
   title: string;
@@ -36,14 +37,14 @@ interface Props {
   noindex?: boolean;
   structuredData?: object | object[];
   hideFooter?: boolean;
+  breadcrumbName?: string;
 }
 
-const SITE_URL = "https://www.parloursociety.org";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/image/hero-home.jpg`;
 
 const { 
   title, 
-  description = "The Parlour is the world's most exclusive, invitation-only society of master magicians. An elite private magic club dedicated to the highest echelons of sleight of hand, conjury, and the performing arts of illusion.",
+  description = "San Diego's invitation-only magic society—magicians, private gatherings, and San Diego magicians for hire.",
   keywords = "San Diego magic club, San Diego magicians, exclusive magic society, private magic club San Diego, magic show San Diego, sleight of hand, conjuring, magician San Diego, magic performances, elite magic club",
   ogTitle,
   ogDescription,
@@ -56,22 +57,23 @@ const {
   noindex = false,
   structuredData,
   hideFooter = false,
+  breadcrumbName,
 } = Astro.props;
 
 const currentYear = new Date().getFullYear();
 
 const resolvedOgTitle = ogTitle || title;
 const resolvedOgDescription = ogDescription || description;
-const canonicalUrl = ogUrl === SITE_URL ? SITE_URL : ogUrl.replace(/\/+$/, "");
+const canonicalUrl = toCanonicalUrl(ogUrl);
 
 // Base Organization structured data included on every page
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": ["Organization", "SportsOrganization"],
+  "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
   "name": "The Parlour",
   "alternateName": "The Parlour — The World's Most Exclusive Society of Magic",
-  "url": SITE_URL,
+  "url": `${SITE_URL}/`,
   "logo": {
     "@type": "ImageObject",
     "url": `${SITE_URL}/image/favicon.svg`
@@ -85,35 +87,27 @@ const organizationSchema = {
   "areaServed": {
     "@type": "City",
     "name": "San Diego"
-  },
-  "sameAs": [
-    SITE_URL
-  ]
+  }
 };
 
 const webSiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
-  "url": SITE_URL,
+  "url": `${SITE_URL}/`,
   "name": "The Parlour",
   "description": "The World's Most Exclusive Society of Magic",
   "publisher": {
     "@id": `${SITE_URL}/#organization`
-  },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": `${SITE_URL}/resources?q={search_term_string}`
-    },
-    "query-input": "required name=search_term_string"
   }
 };
+
+const pageBreadcrumb = noindex ? null : breadcrumbSchema(Astro.url.pathname, breadcrumbName);
 
 const allStructuredData = [
   organizationSchema,
   webSiteSchema,
+  ...(pageBreadcrumb ? [pageBreadcrumb] : []),
   ...(structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]) : [])
 ];
 ---
@@ -200,7 +194,7 @@ const allStructuredData = [
 
             <div class="logo">
               <a href="/">
-                <h1>The Parlour</h1>
+                <p class="logo-name">The Parlour</p>
                 <p class="tagline">The World's Most Exclusive Society of Magic</p>
               </a>
             </div>
@@ -209,9 +203,9 @@ const allStructuredData = [
                 <div class="nav-inner">
                     <ul>
                         <li><a href="/">Home</a></li>
-                        <li><a href="/the-society">The Society</a></li>
-                        <li><a href="/membership">Membership</a></li>
-                        <li><a href="/resources">The Collection</a></li>
+                        <li><a href="/the-society/">The Society</a></li>
+                        <li><a href="/membership/">Membership</a></li>
+                        <li><a href="/resources/">The Collection</a></li>
                     </ul>
                 </div>
             </nav>
@@ -227,19 +221,19 @@ const allStructuredData = [
                         <h3>The Inner Circle</h3>
                         <ul>
                             <li><a href="/">Home</a></li>
-                            <li><a href="/the-society">The Society</a></li>
-                            <li><a href="/membership">Membership</a></li>
-                            <li><a href="/gatherings">Gatherings</a></li>
-                            <li><a href="/learn">The Conservatory</a></li>
+                            <li><a href="/the-society/">The Society</a></li>
+                            <li><a href="/membership/">Membership</a></li>
+                            <li><a href="/gatherings/">Gatherings</a></li>
+                            <li><a href="/learn/">The Conservatory</a></li>
                         </ul>
                     </div>
                     
                     <div class="nav-column">
                         <h3>The Chamber</h3>
                         <ul>
-                            <li><a href="/the-council">The Council</a></li>
-                            <li><a href="/hall-of-masters">Hall of Masters</a></li>
-                            <li><a href="/patronage">Patronage</a></li>
+                            <li><a href="/the-council/">The Council</a></li>
+                            <li><a href="/hall-of-masters/">Hall of Masters</a></li>
+                            <li><a href="/patronage/">Patronage</a></li>
                             <li><a href="#" class="open-contact-form">Request an Invitation</a></li>
                         </ul>
                     </div>
@@ -247,10 +241,10 @@ const allStructuredData = [
                     <div class="nav-column">
                         <h3>The Séance Room</h3>
                         <ul>
-                            <li><a href="/resources">The Collection</a></li>
+                            <li><a href="/resources/">The Collection</a></li>
                             <li><a href="#" class="do-magic" id="flip-trick">Conjure a Miracle</a></li>
                             <li><span class="tell-secret" id="secret-trick">Reveal the Method</span></li>
-                            <li><a href="/hire-magician">Hire a Magician</a></li>
+                            <li><a href="/hire-magician/">Hire a Magician</a></li>
                         </ul>
                     </div>
                 </div>
@@ -290,28 +284,28 @@ const allStructuredData = [
                 <h3>The Inner Circle</h3>
                 <ul>
                     <li><a href="/">Home</a></li>
-                    <li><a href="/the-society">The Society</a></li>
-                    <li><a href="/membership">Membership</a></li>
-                    <li><a href="/gatherings">Gatherings</a></li>
-                    <li><a href="/learn">The Conservatory</a></li>
+                    <li><a href="/the-society/">The Society</a></li>
+                    <li><a href="/membership/">Membership</a></li>
+                    <li><a href="/gatherings/">Gatherings</a></li>
+                    <li><a href="/learn/">The Conservatory</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h3>The Chamber</h3>
                 <ul>
-                    <li><a href="/the-council">The Council</a></li>
-                    <li><a href="/hall-of-masters">Hall of Masters</a></li>
-                    <li><a href="/patronage">Patronage</a></li>
+                    <li><a href="/the-council/">The Council</a></li>
+                    <li><a href="/hall-of-masters/">Hall of Masters</a></li>
+                    <li><a href="/patronage/">Patronage</a></li>
                     <li><a href="#" class="open-contact-form">Request an Invitation</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h3>The Séance Room</h3>
                 <ul>
-                    <li><a href="/resources">The Collection</a></li>
+                    <li><a href="/resources/">The Collection</a></li>
                     <li><a href="#" class="do-magic" id="flip-trick-footer">Conjure a Miracle</a></li>
                     <li><span class="tell-secret" id="secret-trick-footer">Reveal the Method</span></li>
-                    <li><a href="/hire-magician">Hire a Magician</a></li>
+                    <li><a href="/hire-magician/">Hire a Magician</a></li>
                 </ul>
             </div>
         </div>

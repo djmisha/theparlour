@@ -10,10 +10,10 @@ const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
-  title="The Council | The Parlour — The World's Most Exclusive Society of Magic"
-  description="Meet The Council — the distinguished leaders who guide The Parlour, the world's most exclusive private magic society. Stewards of tradition and excellence."
+  title="San Diego Magic Society Leadership | The Council"
+  description="Meet The Council, the leaders who guide San Diego's invitation-only magic society."
   keywords="magic, exclusive magic club, private magic society, magic council, magic leadership"
-  ogUrl="https://www.parloursociety.org/the-council"
+  ogUrl="https://www.parloursociety.org/the-council/"
   ogImage={new URL(hero.src, Astro.site).href}
   ogImageWidth={hero.width}
   ogImageHeight={hero.height}
@@ -21,7 +21,7 @@ const hero = await coverImage(heroPhoto);
 >
     <!-- Hero Section -->
     <section class="hero-section content-hero">
-        <CoverPhoto {...hero} eager />
+        <CoverPhoto {...hero} eager alt="A wooden gavel resting on a closed book" />
         <div class="content-container">
             <h1>The Council</h1>
             <p class="lead">The guardians of our tradition</p>

@@ -5,9 +5,10 @@ interface Props {
   width: number;
   height: number;
   eager?: boolean;
+  alt?: string;
 }
 
-const { src, srcset, width, height, eager = false } = Astro.props;
+const { src, srcset, width, height, eager = false, alt = "" } = Astro.props;
 ---
 
 <img
@@ -17,7 +18,7 @@ const { src, srcset, width, height, eager = false } = Astro.props;
   sizes="100vw"
   width={width}
   height={height}
-  alt=""
+  alt={alt}
   decoding="async"
   loading={eager ? 'eager' : 'lazy'}
   fetchpriority={eager ? 'high' : 'low'}

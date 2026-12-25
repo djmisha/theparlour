@@ -9,10 +9,10 @@ const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
-  title="Patronage | The Parlour — The World's Most Exclusive Society of Magic"
-  description="Support The Parlour — the world's most exclusive private magic society. Contribute your time, expertise, or financial patronage to preserve the art."
+  title="Support San Diego's Magic Society | Patronage"
+  description="Support San Diego's invitation-only magic society with your time, expertise, artifacts, or financial patronage."
   keywords="magic, exclusive magic club, private magic society, support magic, magic patronage"
-  ogUrl="https://www.parloursociety.org/patronage"
+  ogUrl="https://www.parloursociety.org/patronage/"
   ogImage={new URL(hero.src, Astro.site).href}
   ogImageWidth={hero.width}
   ogImageHeight={hero.height}
@@ -20,7 +20,7 @@ const hero = await coverImage(heroPhoto);
 >
     <!-- Hero Section -->
     <section class="hero-section content-hero">
-        <CoverPhoto {...hero} eager />
+        <CoverPhoto {...hero} eager alt="Warm out-of-focus lights against a dark evening background" />
         <div class="content-container">
             <h1>Patronage</h1>
             <p class="lead">Support the preservation of the art</p>

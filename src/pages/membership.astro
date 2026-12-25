@@ -10,10 +10,10 @@ const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
-  title="Membership | The Parlour — The World's Most Exclusive Society of Magic"
-  description="Membership in The Parlour is a sacred privilege, passed down through generations of master conjurers. Only those who demonstrate unwavering dedication to the craft and the highest moral character are considered."
+  title="San Diego Magic Club Membership | By Invitation"
+  description="Membership in San Diego's invitation-only magic society. Who may petition, how admission works, and what members receive."
   keywords="exclusive magic club membership, San Diego magician society, private magic club, elite magic society, San Diego magic membership, secret magic society"
-  ogUrl="https://www.parloursociety.org/membership"
+  ogUrl="https://www.parloursociety.org/membership/"
   ogImage={new URL(hero.src, Astro.site).href}
   ogImageWidth={hero.width}
   ogImageHeight={hero.height}
@@ -21,7 +21,7 @@ const hero = await coverImage(heroPhoto);
 >
     <!-- Hero Section -->
     <section class="hero-section content-hero">
-        <CoverPhoto {...hero} eager />
+        <CoverPhoto {...hero} eager alt="Burning playing cards suspended above an open hand" />
         <div class="content-container">
             <h1>Membership</h1>
             <p class="lead">A privilege, not a right</p>
@@ -141,7 +141,7 @@ const hero = await coverImage(heroPhoto);
                             <span class="emoji-icon"><Icon name="masks" /></span>
                             <div>
                                 <h4>Private Gatherings</h4>
-                                <p>Exclusive monthly sessions behind closed doors — world-class performances, intimate lectures, and master workshops conducted by practitioners whose names are known only within these walls</p>
+                                <p>Exclusive monthly sessions behind closed doors — world-class performances, intimate lectures, and master workshops conducted by practitioners whose names are known only within these walls. Read more of what awaits at our <a href="/gatherings/">gatherings</a>.</p>
                             </div>
                         </div>
                         <div class="expectation-item">

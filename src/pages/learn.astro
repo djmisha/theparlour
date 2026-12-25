@@ -10,10 +10,10 @@ const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
-  title="The Conservatory of Conjury | The Parlour — The World's Most Exclusive Society of Magic"
-  description="The Conservatory of Conjury is The Parlour's sacred institution of magical learning — a guided path from first wonder to master practitioner, crafted by the world's finest conjurers."
+  title="Magic Lessons in San Diego | The Conservatory of Conjury"
+  description="Learn magic in San Diego through The Conservatory of Conjury, a guided path from first wonder to master practitioner in sleight of hand and mentalism."
   keywords="learn magic, magic lessons, magic school, conjury, sleight of hand, magic education, prestidigitation, magic course, learn sleight of hand, San Diego magic"
-  ogUrl="https://www.parloursociety.org/learn"
+  ogUrl="https://www.parloursociety.org/learn/"
   ogImage={new URL(hero.src, Astro.site).href}
   ogImageWidth={hero.width}
   ogImageHeight={hero.height}
@@ -21,7 +21,7 @@ const hero = await coverImage(heroPhoto);
 >
     <!-- Hero Section -->
     <section class="hero-section content-hero">
-        <CoverPhoto {...hero} eager />
+        <CoverPhoto {...hero} eager alt="A vaulted library hall lined with rare volumes and antique instruments" />
         <div class="content-container">
             <h1>The Conservatory<br>of Conjury</h1>
             <p class="lead">Where mastery is cultivated, not conferred</p>
@@ -231,7 +231,7 @@ const hero = await coverImage(heroPhoto);
                 <div class="content-col content-col-full">
                     <div class="attendance-info" style="text-align: center; max-width: 720px; margin: 0 auto;">
                         <p>The Conservatory of Conjury is accepting declarations of intent for its next session. We are not yet open to the public — but those who make themselves known now will be first to receive word when the gates open.</p>
-                        <p>If you have felt the pull of the impossible — if you have ever watched a moment of conjury and felt something stir within you that you could not quite name — then perhaps this path has already been waiting for you.</p>
+                        <p>If you have felt the pull of the impossible — if you have ever watched a moment of conjury and felt something stir within you that you could not quite name — then perhaps this path has already been waiting for you. Hosts who seek a performer rather than instruction may <a href="/hire-magician/">hire a magician in San Diego</a>.</p>
                         <p>This is not a sign-up. It is the first step.</p>
                         <p class="content-mt-medium cta-mobile-center"><a href="#" class="content-btn open-enrollment-form">Declare Your Intent</a></p>
                     </div>
