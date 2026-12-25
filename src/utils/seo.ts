@@ -26,7 +26,7 @@ const PAGE_BREADCRUMB_NAMES: Record<string, string> = {
   "/the-society/": "San Diego Magic Society",
   "/membership/": "San Diego Magic Club Membership",
   "/gatherings/": "San Diego Magic Club Gatherings",
-  "/learn/": "Magic Lessons in San Diego",
+  "/learn/": "The Conservatory of Conjury",
   "/the-council/": "The Council",
   "/hall-of-masters/": "Hall of Masters",
   "/resources/": "Magic Resource Library",

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import Icon from '../components/Icon.astro';
 import CoverPhoto from '../components/CoverPhoto.astro';
+import ConservatoryIntentForm from '../components/ConservatoryIntentForm.astro';
 import { coverImage } from '../data/images';
 import heroPhoto from '../assets/images/library.jpg';
 
@@ -10,10 +11,13 @@ const hero = await coverImage(heroPhoto);
 ---
 
 <Layout 
-  title="Magic Lessons in San Diego | The Conservatory of Conjury"
-  description="Learn magic in San Diego through The Conservatory of Conjury, a guided path from first wonder to master practitioner in sleight of hand and mentalism."
-  keywords="learn magic, magic lessons, magic school, conjury, sleight of hand, magic education, prestidigitation, magic course, learn sleight of hand, San Diego magic"
+  title="Learn Magic Online | The Conservatory of Conjury"
+  description="A guided mastery path in sleight of hand, mentalism, psychology, and theatrical craft for those who seek the serious practice of magic."
+  keywords="learn magic, learn magic online, magic lessons, magic school, conjury, sleight of hand, mentalism, magic education, prestidigitation, magic course, learn sleight of hand, theatrical craft"
+  ogTitle="Learn Magic Online | The Conservatory of Conjury"
+  ogDescription="A guided mastery path in sleight of hand, mentalism, psychology, and theatrical craft for those who seek the serious practice of magic."
   ogUrl="https://www.parloursociety.org/learn/"
+  breadcrumbName="The Conservatory of Conjury"
   ogImage={new URL(hero.src, Astro.site).href}
   ogImageWidth={hero.width}
   ogImageHeight={hero.height}
@@ -233,7 +237,7 @@ const hero = await coverImage(heroPhoto);
                         <p>The Conservatory of Conjury is accepting declarations of intent for its next session. We are not yet open to the public — but those who make themselves known now will be first to receive word when the gates open.</p>
                         <p>If you have felt the pull of the impossible — if you have ever watched a moment of conjury and felt something stir within you that you could not quite name — then perhaps this path has already been waiting for you. Hosts who seek a performer rather than instruction may <a href="/hire-magician/">hire a magician in San Diego</a>.</p>
                         <p>This is not a sign-up. It is the first step.</p>
-                        <p class="content-mt-medium cta-mobile-center"><a href="#" class="content-btn open-enrollment-form">Declare Your Intent</a></p>
+                        <ConservatoryIntentForm />
                     </div>
                 </div>
             </div>
