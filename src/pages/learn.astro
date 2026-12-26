@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SectionDivider from '../components/SectionDivider.astro';
 import Icon from '../components/Icon.astro';
 import CoverPhoto from '../components/CoverPhoto.astro';
 import ConservatoryIntentForm from '../components/ConservatoryIntentForm.astro';
@@ -22,6 +21,7 @@ const hero = await coverImage(heroPhoto);
   ogImageWidth={hero.width}
   ogImageHeight={hero.height}
   preloadImageSrcset={hero.srcset}
+  hideFooter={true}
 >
     <!-- Hero Section -->
     <section class="hero-section content-hero">
@@ -246,6 +246,4 @@ const hero = await coverImage(heroPhoto);
             </div>
         </div>
     </section>
-
-    <SectionDivider type="wave" />
 </Layout>

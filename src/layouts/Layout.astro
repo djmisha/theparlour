@@ -178,7 +178,7 @@ const allStructuredData = [
     </script>
 
 </head>
-<body>
+<body data-hide-footer={hideFooter ? "true" : "false"}>
     <header class="main-header">
         <div class="header-container">
             <div class="magic-eyes">
@@ -277,7 +277,7 @@ const allStructuredData = [
         <slot />
     </main>
 
-    {!hideFooter && <footer>
+    <footer>
         <div class="footer-nav-grid">
             <div class="footer-col">
                 <h3>The Inner Circle</h3>
@@ -318,7 +318,7 @@ const allStructuredData = [
                 <a href="#" id="back-to-top-btn" class="footer-ascend">↑ Ascend</a>
             </div>
         </div>
-    </footer>}
+    </footer>
 
     <!-- jQuery -->
     <script is:inline src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>

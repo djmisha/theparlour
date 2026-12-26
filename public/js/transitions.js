@@ -80,9 +80,15 @@
   }
 
   // --- AJAX navigation ---
-  function performTransition(url) {
+  function syncFooterVisibility(doc) {
+    var hideFooter = doc && doc.body && doc.body.getAttribute("data-hide-footer") === "true";
+    document.body.setAttribute("data-hide-footer", hideFooter ? "true" : "false");
+  }
+
+  function performTransition(url, options) {
     if (_navigating) return;
     _navigating = true;
+    var fromPopstate = options && options.fromPopstate;
 
     // Start fetch immediately — runs in parallel with the fade-to-dark animation
     var fetchPromise = fetch(url, { credentials: "same-origin" })
@@ -144,8 +150,14 @@
           curDesc.setAttribute("content", newDesc.getAttribute("content"));
         }
 
+        // Keep footer visibility in sync with the fetched page. The footer sits
+        // outside <main>, so swapping main alone would leave the previous page's footer.
+        syncFooterVisibility(doc);
+
         // URL changes here — page is dark and content is already in the DOM
-        history.pushState({ url: url }, document.title, url);
+        if (!fromPopstate) {
+          history.pushState({ url: url }, document.title, url);
+        }
 
         // Scroll to top, then honor any hash after page modules rebind
         window.scrollTo(0, 0);
@@ -196,7 +208,7 @@
   // Back/forward button — re-fetch the target page via AJAX
   window.addEventListener("popstate", function (e) {
     var url = (e.state && e.state.url) || location.href;
-    performTransition(url);
+    performTransition(url, { fromPopstate: true });
   });
 })();
 
