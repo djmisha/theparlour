@@ -147,12 +147,14 @@
         // URL changes here — page is dark and content is already in the DOM
         history.pushState({ url: url }, document.title, url);
 
-        // Scroll to top
+        // Scroll to top, then honor any hash after page modules rebind
         window.scrollTo(0, 0);
 
         // Re-initialize all page JS modules
         if (typeof window.reinitPage === "function") {
           window.reinitPage();
+        } else if (typeof window.scrollToCurrentHash === "function") {
+          window.scrollToCurrentHash();
         }
 
         // Sparkle reveal

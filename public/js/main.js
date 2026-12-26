@@ -119,15 +119,28 @@ document.addEventListener('click', function (e) {
   }
 }, true);
 
-// Delegated click handler for contact form triggers
+// Delegated click handler for contact form triggers.
+// Buttons with a real destination navigate there; placeholder "#" links still open the overlay.
 document.addEventListener('click', function (e) {
   var trigger = e.target.closest('.open-contact-form');
   if (trigger) {
+    var href = trigger.getAttribute('href');
+    if (href && href !== '#') return;
     e.preventDefault();
     e.stopPropagation();
     window.openContactForm();
   }
 }, true);
+
+window.scrollToCurrentHash = function () {
+  var hash = window.location.hash;
+  if (!hash || hash === '#') return;
+  var id = decodeURIComponent(hash.slice(1));
+  var target = document.getElementById(id);
+  if (!target) return;
+  var top = target.getBoundingClientRect().top + window.pageYOffset - 24;
+  window.scrollTo(0, Math.max(0, top));
+};
 
 // reinitPage is called both on first load and after every AJAX navigation
 window.reinitPage = function () {
@@ -148,6 +161,7 @@ window.reinitPage = function () {
   if (typeof window.setupConservatoryIntentForm === "function") {
     window.setupConservatoryIntentForm();
   }
+  window.scrollToCurrentHash();
 };
 
 $(document).ready(function () {

@@ -2,9 +2,12 @@ window.setupSmoothScrolling = function () {
   $('a[href^="#"]')
     .off("click")
     .on("click", function (event) {
-      // Skip contact form overlay triggers
+      // Skip contact form overlay triggers that still use a placeholder href
       if (this.classList.contains("open-contact-form")) {
-        return;
+        var contactHref = this.getAttribute("href");
+        if (!contactHref || contactHref === "#") {
+          return;
+        }
       }
 
       if (
@@ -60,14 +63,22 @@ window.setupHamburgerMenu = function () {
         overlay.querySelectorAll(".parlour-overlay-body a[href]").forEach(function (a) {
           // Handle contact form trigger links
           if (a.classList.contains("open-contact-form")) {
-            a.addEventListener("click", function (e) {
-              e.preventDefault();
-              window.ParlourOverlay.close(overlay);
-              $(".hamburger-menu").removeClass("active");
-              if (typeof window.openContactForm === "function") {
-                setTimeout(window.openContactForm, 350);
-              }
-            });
+            var contactHref = a.getAttribute("href");
+            if (contactHref && contactHref !== "#") {
+              a.addEventListener("click", function () {
+                window.ParlourOverlay.close(overlay);
+                $(".hamburger-menu").removeClass("active");
+              });
+            } else {
+              a.addEventListener("click", function (e) {
+                e.preventDefault();
+                window.ParlourOverlay.close(overlay);
+                $(".hamburger-menu").removeClass("active");
+                if (typeof window.openContactForm === "function") {
+                  setTimeout(window.openContactForm, 350);
+                }
+              });
+            }
           // Skip magic trigger links
           } else if (a.classList.contains("do-magic") || a.getAttribute("href") === "#") {
             a.addEventListener("click", function (e) {
