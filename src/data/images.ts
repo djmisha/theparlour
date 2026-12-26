@@ -28,3 +28,7 @@ export async function coverImage(src: ImageMetadata) {
     height: fallback.attributes.height,
   };
 }
+
+export function pickRandomItem<T>(items: readonly T[]): T {
+  return items[Math.floor(Math.random() * items.length)];
+}

@@ -1,21 +1,7 @@
 // Main.js - Initializes all functionality
 
-// The section background is already set and preloaded. Layer the random
-// photo on top of it so the first paint does not wait for this script.
-window.setupRandomHero = function () {
-  var hero = document.getElementById('hero');
-  if (!hero || !hero.classList.contains('hero-home')) return;
-  if (hero.querySelector('.hero-random')) return;
-  var total = 10;
-  var index = Math.floor(Math.random() * total) + 1;
-  var pad = index < 10 ? '0' + index : '' + index;
-  var img = document.createElement('img');
-  img.className = 'hero-random cover-photo';
-  img.alt = '';
-  img.decoding = 'async';
-  img.src = '/image/hero-' + pad + '.webp';
-  hero.insertBefore(img, hero.firstChild);
-};
+// Homepage hero is chosen at build time and preloaded. Do not swap photos after paint.
+window.setupRandomHero = function () {};
 
 // Contact form overlay
 window.openContactForm = function () {
@@ -133,19 +119,31 @@ document.addEventListener('click', function (e) {
   }
 }, true);
 
-// Delegated click handler for contact form triggers
+// Delegated click handler for contact form triggers.
+// Buttons with a real destination navigate there; placeholder "#" links still open the overlay.
 document.addEventListener('click', function (e) {
   var trigger = e.target.closest('.open-contact-form');
   if (trigger) {
+    var href = trigger.getAttribute('href');
+    if (href && href !== '#') return;
     e.preventDefault();
     e.stopPropagation();
     window.openContactForm();
   }
 }, true);
 
+window.scrollToCurrentHash = function () {
+  var hash = window.location.hash;
+  if (!hash || hash === '#') return;
+  var id = decodeURIComponent(hash.slice(1));
+  var target = document.getElementById(id);
+  if (!target) return;
+  var top = target.getBoundingClientRect().top + window.pageYOffset - 24;
+  window.scrollTo(0, Math.max(0, top));
+};
+
 // reinitPage is called both on first load and after every AJAX navigation
 window.reinitPage = function () {
-  window.setupRandomHero();
   window.setupSmoothScrolling();
   window.setupEventCardHover();
   window.setupMembershipAnimations();
@@ -163,6 +161,7 @@ window.reinitPage = function () {
   if (typeof window.setupConservatoryIntentForm === "function") {
     window.setupConservatoryIntentForm();
   }
+  window.scrollToCurrentHash();
 };
 
 $(document).ready(function () {

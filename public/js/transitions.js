@@ -19,6 +19,7 @@
   // 40% chance of gold sparkles, 60% white — used in createSparkleWave
   var GOLD_SPARKLE_RATIO = 0.4;
   var _navigating = false;
+  var _queuedPopstateUrl = null;
 
   // --- Sparkle rain wave ---
   function createSparkleWave(count, startDelay) {
@@ -65,6 +66,11 @@
         overlay.style.transition = "";
         overlay.style.opacity = "";
         _navigating = false;
+        if (_queuedPopstateUrl) {
+          var queuedUrl = _queuedPopstateUrl;
+          _queuedPopstateUrl = null;
+          performTransition(queuedUrl, { fromPopstate: true });
+        }
       }, 750);
     }, 1400);
   }
@@ -80,8 +86,17 @@
   }
 
   // --- AJAX navigation ---
-  function performTransition(url) {
-    if (_navigating) return;
+  function syncFooterVisibility(doc) {
+    var hideFooter = doc && doc.body && doc.body.getAttribute("data-hide-footer") === "true";
+    document.body.setAttribute("data-hide-footer", hideFooter ? "true" : "false");
+  }
+
+  function performTransition(url, options) {
+    var fromPopstate = options && options.fromPopstate;
+    if (_navigating) {
+      if (fromPopstate) _queuedPopstateUrl = url;
+      return;
+    }
     _navigating = true;
 
     // Start fetch immediately — runs in parallel with the fade-to-dark animation
@@ -144,15 +159,23 @@
           curDesc.setAttribute("content", newDesc.getAttribute("content"));
         }
 
-        // URL changes here — page is dark and content is already in the DOM
-        history.pushState({ url: url }, document.title, url);
+        // Keep footer visibility in sync with the fetched page. The footer sits
+        // outside <main>, so swapping main alone would leave the previous page's footer.
+        syncFooterVisibility(doc);
 
-        // Scroll to top
+        // URL changes here — page is dark and content is already in the DOM
+        if (!fromPopstate) {
+          history.pushState({ url: url }, document.title, url);
+        }
+
+        // Scroll to top, then honor any hash after page modules rebind
         window.scrollTo(0, 0);
 
         // Re-initialize all page JS modules
         if (typeof window.reinitPage === "function") {
           window.reinitPage();
+        } else if (typeof window.scrollToCurrentHash === "function") {
+          window.scrollToCurrentHash();
         }
 
         // Sparkle reveal
@@ -194,7 +217,7 @@
   // Back/forward button — re-fetch the target page via AJAX
   window.addEventListener("popstate", function (e) {
     var url = (e.state && e.state.url) || location.href;
-    performTransition(url);
+    performTransition(url, { fromPopstate: true });
   });
 })();
 

@@ -4,11 +4,22 @@ import Layout from '../layouts/Layout.astro';
 import SectionDivider from '../components/SectionDivider.astro';
 import Icon from '../components/Icon.astro';
 import CoverPhoto from '../components/CoverPhoto.astro';
-import { coverImage } from '../data/images';
-import heroLcp from '../../public/image/hero-06.webp';
+import { coverImage, pickRandomItem } from '../data/images';
+import hero01 from '../../public/image/hero-01.webp';
+import hero02 from '../../public/image/hero-02.webp';
+import hero03 from '../../public/image/hero-03.webp';
+import hero04 from '../../public/image/hero-04.webp';
+import hero05 from '../../public/image/hero-05.webp';
+import hero06 from '../../public/image/hero-06.webp';
+import hero07 from '../../public/image/hero-07.webp';
+import hero08 from '../../public/image/hero-08.webp';
+import hero09 from '../../public/image/hero-09.webp';
+import hero10 from '../../public/image/hero-10.webp';
 import experiencePhoto from '../assets/images/experience.jpg';
 import libraryPhoto from '../assets/images/library.jpg';
 
+const homepageHeroes = [hero01, hero02, hero03, hero04, hero05, hero06, hero07, hero08, hero09, hero10];
+const heroLcp = pickRandomItem(homepageHeroes);
 const lcp = await getImage({ src: heroLcp, width: 1200, format: 'webp', quality: 70 });
 const experienceImage = await coverImage(experiencePhoto);
 const libraryImage = await coverImage(libraryPhoto);
@@ -95,7 +106,7 @@ const homePageSchema = {
             </div>
             
             <div class="magic-arts-cta">
-                <a href="#" class="btn btn-gold open-contact-form">Begin Your Journey</a>
+                <a href="/learn/#conservatory-intent" class="btn btn-gold open-contact-form">Begin Your Journey</a>
             </div>
         </div>
     </section>
@@ -137,7 +148,7 @@ const homePageSchema = {
                     </div>
                     
                     <div class="cta-container">
-                        <a href="#" class="btn open-contact-form">Seek Admission</a>
+                        <a href="/learn/#conservatory-intent" class="btn open-contact-form">Seek Admission</a>
                     </div>
                 </div>
             </div>
@@ -179,7 +190,7 @@ const homePageSchema = {
             </div>
             
             <div class="membership-cta">
-                <a href="#" class="btn open-contact-form">Petition for Membership</a>
+                <a href="/learn/#conservatory-intent" class="btn open-contact-form">Petition for Membership</a>
             </div>
         </div>
     </section>
@@ -206,7 +217,7 @@ const homePageSchema = {
                         <span class="stat-number">Accessible Only</span>
                         <span class="stat-label">To Members of The Parlour</span>
                     </div>
-                    <a href="#" class="btn btn-outline open-contact-form">Request Access</a>
+                    <a href="/learn/#conservatory-intent" class="btn btn-outline open-contact-form">Request Access</a>
                 </div>
             </div>
         </div>

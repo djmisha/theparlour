@@ -9,7 +9,7 @@ interface Props {
 
 const {
   endpoint,
-  heading = "Declare Your Intent",
+  heading = "Declare Your Intent to Join the Conservatory",
   lead = "If the craft calls to you, make yourself known. Those who declare their intent now will be first to receive word when a new session opens.",
   id = "conservatory-intent",
   turnstileSiteKey,
@@ -22,12 +22,13 @@ const intentId = `${id}-intent`;
 const honeypotId = `${id}-bot-field`;
 const responseId = `${id}-response`;
 const submitId = `${id}-submit`;
+const headingId = `${id}-heading`;
 const useNetlify = !endpoint;
 ---
 
-<section class="conservatory-intent" id={id} data-conservatory-intent>
+<section class="conservatory-intent" id={id} data-conservatory-intent aria-labelledby={headingId}>
     <div class="conservatory-intent__panel">
-        <p class="conservatory-intent__heading">{heading}</p>
+        <p class="conservatory-intent__heading" id={headingId}>{heading}</p>
         <p class="conservatory-intent__lead">{lead}</p>
 
         <form
@@ -150,8 +151,10 @@ const useNetlify = !endpoint;
         font-family: var(--font-heading, "Cormorant Garamond"), serif;
         font-size: 1.85rem;
         font-weight: 500;
-        line-height: 1.2;
+        line-height: 1.25;
         text-align: center;
+        text-wrap: balance;
+        overflow-wrap: break-word;
     }
 
     .conservatory-intent .conservatory-intent__lead {
@@ -309,7 +312,8 @@ const useNetlify = !endpoint;
         }
 
         .conservatory-intent__heading {
-            font-size: 1.55rem;
+            font-size: 1.45rem;
+            line-height: 1.3;
         }
 
         .conservatory-intent__button {

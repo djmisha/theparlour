@@ -429,6 +429,10 @@ footer {
     margin-top: 20px;
 }
 
+body[data-hide-footer="true"] footer {
+    display: none;
+}
+
 .footer-nav-grid {
     display: flex;
     flex-direction: row;
