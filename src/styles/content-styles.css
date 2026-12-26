@@ -15,6 +15,62 @@
     }
 }
 
+/* Resources library: shorter hero so the collection starts sooner */
+.content-hero.content-hero--compact {
+    height: auto;
+    min-height: 22rem;
+    padding: 3.25rem 0 2.5rem;
+}
+
+.content-hero.content-hero--compact h1,
+.content-hero.content-hero--compact .links-page-title {
+    font-size: 3.6rem;
+    line-height: 1.08;
+    margin-bottom: 0.85rem;
+}
+
+.content-hero.content-hero--compact .lead {
+    font-size: 1.25rem;
+}
+
+.content-hero.content-hero--compact .links-hero-eyebrow {
+    margin-bottom: 0.85rem;
+}
+
+.content-hero.content-hero--compact .links-hero-stats {
+    margin-top: 1.35rem;
+}
+
+@media screen and (max-width: 900px) {
+    .content-hero.content-hero--compact h1,
+    .content-hero.content-hero--compact .links-page-title {
+        font-size: 2.8rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .content-hero.content-hero--compact {
+        height: auto;
+        min-height: 18rem;
+        padding: 2.5rem 0 2rem;
+    }
+
+    .content-hero.content-hero--compact .links-hero-stats {
+        margin-top: 1.15rem;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .content-hero.content-hero--compact h1,
+    .content-hero.content-hero--compact .links-page-title {
+        font-size: 2.15rem;
+    }
+
+    .content-hero.content-hero--compact .lead {
+        font-size: 1.05rem;
+    }
+}
+
 .content-hero .content-container {
     position: relative;
     z-index: 2;
