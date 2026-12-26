@@ -19,6 +19,7 @@
   // 40% chance of gold sparkles, 60% white — used in createSparkleWave
   var GOLD_SPARKLE_RATIO = 0.4;
   var _navigating = false;
+  var _queuedPopstateUrl = null;
 
   // --- Sparkle rain wave ---
   function createSparkleWave(count, startDelay) {
@@ -65,6 +66,11 @@
         overlay.style.transition = "";
         overlay.style.opacity = "";
         _navigating = false;
+        if (_queuedPopstateUrl) {
+          var queuedUrl = _queuedPopstateUrl;
+          _queuedPopstateUrl = null;
+          performTransition(queuedUrl, { fromPopstate: true });
+        }
       }, 750);
     }, 1400);
   }
@@ -86,9 +92,12 @@
   }
 
   function performTransition(url, options) {
-    if (_navigating) return;
-    _navigating = true;
     var fromPopstate = options && options.fromPopstate;
+    if (_navigating) {
+      if (fromPopstate) _queuedPopstateUrl = url;
+      return;
+    }
+    _navigating = true;
 
     // Start fetch immediately — runs in parallel with the fade-to-dark animation
     var fetchPromise = fetch(url, { credentials: "same-origin" })
