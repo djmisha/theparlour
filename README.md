@@ -25,6 +25,8 @@ Live site: [https://www.parloursociety.org](https://www.parloursociety.org)
 npm ci
 ```
 
+Copy `.env.example` to `.env` for local work. The Conservatory intent form uses the public Cloudflare Turnstile site key `0x4AAAAAAHCo9yQqM0xEBa3R` by default, so production works without a Netlify env var. Set `PUBLIC_TURNSTILE_SITE_KEY` only to override that widget. The matching Turnstile secret stays on the vault host as `TURNSTILE_SECRET_KEY` and must never be committed.
+
 ### Development
 
 ```bash
@@ -53,6 +55,7 @@ npm run preview
 ├── public/              # Static assets served as-is
 │   ├── image/           # Favicon, Open Graph photo, random homepage heroes
 │   └── js/              # Browser scripts (not bundled; jQuery stays on the CDN)
+├── vault/               # PHP 8.3 intent endpoint, deployed separately to cPanel
 ├── src/
 │   ├── assets/images/   # Content photographs optimized by astro:assets
 │   ├── components/      # Astro and React components
@@ -97,7 +100,9 @@ Edit the JSON and rebuild.
 
 ## Deployment
 
-Netlify builds with `npm run build` and publishes `dist`. Node is pinned to 22.23.4 in `netlify.toml`.
+Netlify builds with `npm run build` and publishes `dist`. Node is pinned to 22.23.4 in `netlify.toml`. The `vault/` folder is not part of the Astro build.
+
+The Conservatory intent form posts to `https://vault.parloursociety.org/intent.php`. Deploy the contents of `vault/` to `/home/parlour/vault.parloursociety.org/` on cPanel with PHP 8.3 (`ea-php83`). Keep secrets in `/home/parlour/.vault-env` (see `vault/.env.example`). `vault/schema.sql` documents the live `public.conservatory_intents` table.
 
 ## License
 

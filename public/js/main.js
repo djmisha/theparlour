@@ -160,6 +160,9 @@ window.reinitPage = function () {
   if (typeof window.initHeroSparkles === "function") {
     window.initHeroSparkles();
   }
+  if (typeof window.setupConservatoryIntentForm === "function") {
+    window.setupConservatoryIntentForm();
+  }
 };
 
 $(document).ready(function () {
