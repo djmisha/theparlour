@@ -24,7 +24,7 @@ function vault_render_welcome_email(string $name): array
 
 Your declaration of intent has been recorded in the Conservatory's ledger.
 
-You are on the waitlist, and under consideration as the First Threshold prepares to open. When the Conservatory next opens its gates, those who made themselves known will be among the first to receive word.
+The Conservatory of Conjury is a selective institution, and it admits students in limited, periodic cohorts. Your name is under consideration. When the next cohort opens, those whose declarations have been recorded will be summoned.
 
 If anything else comes to mind, reply directly to this letter. It will reach keeper@parloursociety.org.
 
@@ -56,7 +56,7 @@ TEXT;
                         <td style="padding:32px;font-family:Georgia,'Times New Roman',serif;color:#e8e4dc;font-size:18px;line-height:1.65;">
                             <p style="margin:0 0 18px;">{$safeName},</p>
                             <p style="margin:0 0 18px;">Your declaration of intent has been recorded in the Conservatory's ledger.</p>
-                            <p style="margin:0 0 18px;">You are on the waitlist, and under consideration as the First Threshold prepares to open. When the Conservatory next opens its gates, those who made themselves known will be among the first to receive word.</p>
+                            <p style="margin:0 0 18px;">The Conservatory of Conjury is a selective institution, and it admits students in limited, periodic cohorts. Your name is under consideration. When the next cohort opens, those whose declarations have been recorded will be summoned.</p>
                             <p style="margin:0 0 18px;">If anything else comes to mind, reply directly to this letter. It will reach <a href="mailto:keeper@parloursociety.org" style="color:#c9a959;text-decoration:none;">keeper@parloursociety.org</a>.</p>
                             <p style="margin:24px 0 0;font-style:italic;color:#c9a959;">The path awaits.</p>
                         </td>

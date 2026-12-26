@@ -10,7 +10,7 @@ interface Props {
 const {
   endpoint,
   heading = "Declare Your Intent to Join the Conservatory",
-  lead = "If the craft calls to you, make yourself known. Those who declare their intent now will be first to receive word when a new session opens.",
+  lead = "If the craft calls to you, make yourself known. Declare your intent to be considered when the next cohort of the Conservatory opens.",
   id = "conservatory-intent",
   turnstileSiteKey,
 } = Astro.props;
@@ -327,7 +327,7 @@ const useNetlify = !endpoint;
         var FORM_SELECTOR = "form[data-conservatory-intent-form]";
         var BOUND_ATTR = "data-conservatory-intent-bound";
         var SUCCESS_COPY =
-            "Your declaration of intent has been recorded. When the Conservatory next opens its gates, you will be among the first to receive word. The path awaits.";
+            "Your declaration of intent has been recorded. You will be considered when the next cohort of the Conservatory opens. The path awaits.";
         var ERROR_COPY = "The declaration could not be recorded. Please try again in a little while.";
         var SUBMIT_LABEL = "Declare My Intent";
 

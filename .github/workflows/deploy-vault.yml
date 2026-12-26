@@ -1,0 +1,104 @@
+name: Deploy vault
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "vault/**"
+      - ".github/workflows/deploy-vault.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-vault
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Lint PHP
+        run: |
+          set -euo pipefail
+          if ! command -v php >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y php-cli
+          fi
+          mapfile -t files < <(find vault -type f -name "*.php" | sort)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No PHP files found under vault/"
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            php -l "$file"
+          done
+
+      - name: Validate deploy secrets
+        env:
+          VAULT_SSH_HOST: ${{ secrets.VAULT_SSH_HOST }}
+          VAULT_SSH_PORT: ${{ secrets.VAULT_SSH_PORT }}
+          VAULT_SSH_USER: ${{ secrets.VAULT_SSH_USER }}
+          VAULT_SSH_KEY: ${{ secrets.VAULT_SSH_KEY }}
+          VAULT_SSH_KNOWN_HOSTS: ${{ secrets.VAULT_SSH_KNOWN_HOSTS }}
+          VAULT_DEPLOY_PATH: ${{ secrets.VAULT_DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in \
+            VAULT_SSH_HOST \
+            VAULT_SSH_PORT \
+            VAULT_SSH_USER \
+            VAULT_SSH_KEY \
+            VAULT_SSH_KNOWN_HOSTS \
+            VAULT_DEPLOY_PATH
+          do
+            if [ -z "${!name}" ]; then
+              echo "Missing required secret: ${name}"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+
+      - name: Deploy vault
+        env:
+          VAULT_SSH_HOST: ${{ secrets.VAULT_SSH_HOST }}
+          VAULT_SSH_PORT: ${{ secrets.VAULT_SSH_PORT }}
+          VAULT_SSH_USER: ${{ secrets.VAULT_SSH_USER }}
+          VAULT_SSH_KEY: ${{ secrets.VAULT_SSH_KEY }}
+          VAULT_SSH_KNOWN_HOSTS: ${{ secrets.VAULT_SSH_KNOWN_HOSTS }}
+          VAULT_DEPLOY_PATH: ${{ secrets.VAULT_DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          key_file="${RUNNER_TEMP}/vault_ssh_key"
+          known_hosts_file="${RUNNER_TEMP}/vault_known_hosts"
+          printf "%s\n" "$VAULT_SSH_KEY" > "$key_file"
+          chmod 600 "$key_file"
+          printf "%s\n" "$VAULT_SSH_KNOWN_HOSTS" > "$known_hosts_file"
+          chmod 600 "$known_hosts_file"
+          dest_path="${VAULT_DEPLOY_PATH%/}/"
+          # Exclude cPanel-managed files so rsync --delete never touches or overwrites them.
+          # .htaccess is excluded because cPanel manages the MultiPHP INI error-logging block in .htaccess on the server.
+          rsync -az --delete \
+            --exclude=".well-known/" \
+            --exclude="cgi-bin/" \
+            --exclude="php.ini" \
+            --exclude=".user.ini" \
+            --exclude=".htaccess" \
+            --exclude="schema.sql" \
+            --exclude=".env*" \
+            --exclude="tests/" \
+            -e "ssh -p ${VAULT_SSH_PORT} -i ${key_file} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${known_hosts_file}" \
+            vault/ \
+            "${VAULT_SSH_USER}@${VAULT_SSH_HOST}:${dest_path}"
+
+      - name: Clean up SSH files
+        if: always()
+        run: |
+          rm -f "${RUNNER_TEMP}/vault_ssh_key" "${RUNNER_TEMP}/vault_known_hosts"
