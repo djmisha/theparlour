@@ -125,7 +125,7 @@ const useNetlify = !endpoint;
 </section>
 
 {turnstileSiteKey && (
-    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 )}
 
 <style>
@@ -399,6 +399,86 @@ const useNetlify = !endpoint;
             return field && field.value ? field.value : "";
         }
 
+        function turnstileContainers() {
+            return document.querySelectorAll(".cf-turnstile");
+        }
+
+        function renderTurnstileWidgets() {
+            if (!window.turnstile || typeof window.turnstile.render !== "function") return;
+            var containers = turnstileContainers();
+            for (var i = 0; i < containers.length; i++) {
+                var el = containers[i];
+                if (el.getAttribute("data-conservatory-turnstile-rendered") === "true") continue;
+                if (el.querySelector("iframe")) {
+                    el.setAttribute("data-conservatory-turnstile-rendered", "true");
+                    continue;
+                }
+                var sitekey = el.getAttribute("data-sitekey");
+                if (!sitekey) continue;
+                try {
+                    var widgetId = window.turnstile.render(el, {
+                        sitekey: sitekey,
+                        theme: el.getAttribute("data-theme") || "dark",
+                    });
+                    el.setAttribute("data-conservatory-turnstile-rendered", "true");
+                    el.setAttribute("data-widget-id", String(widgetId));
+                } catch (err) {
+                    /* Widget may already be mounted by a previous render pass. */
+                }
+            }
+        }
+
+        function resetTurnstileWidgets(form) {
+            if (!window.turnstile || typeof window.turnstile.reset !== "function") return;
+            var root = form.closest("[data-conservatory-intent]") || form;
+            var containers = root.querySelectorAll(".cf-turnstile");
+            for (var i = 0; i < containers.length; i++) {
+                var widgetId = containers[i].getAttribute("data-widget-id");
+                try {
+                    window.turnstile.reset(widgetId || undefined);
+                } catch (err) {
+                    /* Ignore reset failures; a fresh token is requested on the next submit. */
+                }
+            }
+        }
+
+        function ensureTurnstile() {
+            if (!turnstileContainers().length) return;
+            if (window.turnstile) {
+                renderTurnstileWidgets();
+                return;
+            }
+            var existing = document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]');
+            if (existing) {
+                if (existing.getAttribute("data-conservatory-turnstile-bound") !== "true") {
+                    existing.setAttribute("data-conservatory-turnstile-bound", "true");
+                    existing.addEventListener("load", renderTurnstileWidgets);
+                }
+                var tries = 0;
+                var timer = setInterval(function () {
+                    tries += 1;
+                    if (window.turnstile) {
+                        clearInterval(timer);
+                        renderTurnstileWidgets();
+                    } else if (tries > 40) {
+                        clearInterval(timer);
+                    }
+                }, 50);
+                return;
+            }
+            if (window.__conservatoryTurnstileLoading) return;
+            window.__conservatoryTurnstileLoading = true;
+            var script = document.createElement("script");
+            script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+            script.async = true;
+            script.defer = true;
+            script.onload = function () {
+                window.__conservatoryTurnstileLoading = false;
+                renderTurnstileWidgets();
+            };
+            document.head.appendChild(script);
+        }
+
         function submitNetlify(form) {
             return fetch("/__forms.html", {
                 method: "POST",
@@ -412,7 +492,10 @@ const useNetlify = !endpoint;
                 name: (form.querySelector('[name="name"]') || {}).value || "",
                 email: (form.querySelector('[name="email"]') || {}).value || "",
                 intent: (form.querySelector('[name="intent"]') || {}).value || "",
+                source_path: window.location.pathname,
             };
+            var botField = form.querySelector('[name="bot-field"]');
+            if (botField) payload["bot-field"] = botField.value || "";
             var token = turnstileToken(form);
             if (token) payload["cf-turnstile-response"] = token;
 
@@ -456,14 +539,17 @@ const useNetlify = !endpoint;
                     setSubmitting(form, false);
                     if (response.ok) {
                         form.reset();
+                        resetTurnstileWidgets(form);
                         showResponse(form, "success", SUCCESS_COPY);
                     } else {
+                        resetTurnstileWidgets(form);
                         showResponse(form, "error", ERROR_COPY);
                     }
                 })
                 .catch(function () {
                     form.removeAttribute("data-conservatory-intent-submitting");
                     setSubmitting(form, false);
+                    resetTurnstileWidgets(form);
                     showResponse(form, "error", ERROR_COPY);
                 });
         }
@@ -476,6 +562,7 @@ const useNetlify = !endpoint;
         function initAll() {
             var forms = document.querySelectorAll(FORM_SELECTOR);
             for (var i = 0; i < forms.length; i++) bindForm(forms[i]);
+            ensureTurnstile();
         }
 
         if (!window.__conservatoryIntentDelegated) {
