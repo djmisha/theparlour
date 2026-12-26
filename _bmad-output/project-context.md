@@ -127,6 +127,7 @@ _This file contains critical rules and patterns that AI agents must follow when 
 - Do not change JSON data shapes in `src/data/` without updating all consumers.
 - Do not ship global style or script changes without regression checks across primary routes.
 - Do not replace the homepage hero's preloaded background. `setupRandomHero` in `public/js/main.js` layers a random `/image/hero-01`–`10` photo on top of that background.
+- Keep the PHP vault backend in top-level `vault/`. It is deployed to cPanel, not copied into the Astro `dist/` output. The Conservatory intent form posts to `https://vault.parloursociety.org/intent.php` and uses the public Turnstile site key `0x4AAAAAAHCo9yQqM0xEBa3R` unless `PUBLIC_TURNSTILE_SITE_KEY` overrides it.
 
 ---
 
