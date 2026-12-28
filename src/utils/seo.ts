@@ -23,9 +23,10 @@ export function toCanonicalUrl(urlOrPath: string): string {
 const PAGE_BREADCRUMB_NAMES: Record<string, string> = {
   "/": "Home",
   "/hire-magician/": "Hire a Magician in San Diego",
-  "/the-society/": "San Diego Magic Society",
-  "/membership/": "San Diego Magic Club Membership",
-  "/gatherings/": "San Diego Magic Club Gatherings",
+  "/san-diego-magic-club/": "San Diego Magic Club",
+  "/the-society/": "The Society",
+  "/membership/": "Membership",
+  "/gatherings/": "Gatherings",
   "/learn/": "The Conservatory of Conjury",
   "/the-council/": "The Council",
   "/hall-of-masters/": "Hall of Masters",

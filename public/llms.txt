@@ -1,16 +1,19 @@
 # The Parlour
 
-> The World's Most Exclusive Society of Magic — Based in San Diego, California.
+> The World's Most Exclusive Society of Magic — a global secret society and conservatory of conjury.
 
-The Parlour is an invitation-only collective where the ancient art of conjury is practiced, preserved, and perfected behind closed doors. We do not advertise. We do not recruit. Those who belong, know.
+The Parlour is an invitation-only fellowship where the ancient art of conjury is practiced, preserved, and perfected behind closed doors. We do not advertise. We do not recruit. Those who belong, know.
 
 ## About
 
-The Parlour is an elite private magic club dedicated to master magicians in San Diego, California. Members demonstrate mastery of sleight of hand, close-up magic, stage illusion, and the performing arts of conjury. The Society preserves the traditions of magic while pushing the boundaries of the art form.
+The Parlour is an elite private society of master magicians. Members demonstrate mastery of sleight of hand, close-up magic, stage illusion, and the performing arts of conjury. The Society preserves the traditions of magic while pushing the boundaries of the art form.
+
+The public site is split by intent. Global pages describe the society, membership, gatherings, the Conservatory, and the Collection. Local San Diego pages serve chapter searchers and event hosts.
 
 ## Pages
 
-- [Home](https://www.parloursociety.org/): San Diego magic club and society of magicians
+- [Home](https://www.parloursociety.org/): The global society of magicians and conservatory of conjury
+- [San Diego Magic Club](https://www.parloursociety.org/san-diego-magic-club/): The founding Western chapter of the society in San Diego
 - [Hire a Magician](https://www.parloursociety.org/hire-magician/): Hire a magician in San Diego for corporate events, weddings, and private parties
 - [The Society](https://www.parloursociety.org/the-society/): About The Parlour — its history, mission, and what makes it unlike any other magic organization
 - [Membership](https://www.parloursociety.org/membership/): How membership works — an invitation-only, merit-based process
@@ -23,8 +26,8 @@ The Parlour is an elite private magic club dedicated to master magicians in San 
 
 ## Contact
 
-Membership is by invitation only. To request consideration, visit [https://www.parloursociety.org/membership/](https://www.parloursociety.org/membership/). To hire a performer, visit [https://www.parloursociety.org/hire-magician/](https://www.parloursociety.org/hire-magician/).
+Membership is by invitation only. To request consideration, visit [https://www.parloursociety.org/membership/](https://www.parloursociety.org/membership/). Learners may declare intent at [https://www.parloursociety.org/learn/#conservatory-intent](https://www.parloursociety.org/learn/#conservatory-intent). To hire a performer in San Diego, visit [https://www.parloursociety.org/hire-magician/](https://www.parloursociety.org/hire-magician/).
 
 ## Location
 
-San Diego, California, United States
+The society is global. San Diego, California, United States, is the founding Western chapter. Local chapter information lives at [https://www.parloursociety.org/san-diego-magic-club/](https://www.parloursociety.org/san-diego-magic-club/). San Diego event bookings live at [https://www.parloursociety.org/hire-magician/](https://www.parloursociety.org/hire-magician/).
