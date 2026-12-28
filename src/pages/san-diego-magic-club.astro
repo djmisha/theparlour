@@ -1,0 +1,173 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SectionDivider from "../components/SectionDivider.astro";
+import Icon from "../components/Icon.astro";
+import CoverPhoto from "../components/CoverPhoto.astro";
+import { coverImage } from "../data/images";
+import heroPhoto from "../assets/images/hero-meetings.jpg";
+
+const hero = await coverImage(heroPhoto);
+
+const chapterPageUrl = "https://www.parloursociety.org/san-diego-magic-club/";
+
+const faqs = [
+  {
+    icon: "lock",
+    question: "Is this a public society that anyone in San Diego may attend?",
+    answer: "No. The San Diego chapter is a private fellowship of the society. Gatherings are reserved for admitted practitioners. This page does not offer a public calendar, a visitor night, or an open door."
+  },
+  {
+    icon: "people",
+    question: "Does the society hold weekly public meetings in San Diego?",
+    answer: "No. The society does not publish weekly public meetings, and it does not keep a public roster or a public schedule. Its gatherings are private. Admission is by invitation or petition, reviewed by The Council."
+  },
+  {
+    icon: "masks",
+    question: "How does a serious conjuring fellowship differ from a casual gathering of hobbyists?",
+    answer: "A serious fellowship treats the art as a lifelong discipline. Practitioners are measured by mastery, discretion, and character. The brotherhood exists to preserve the craft behind closed doors, not to host a drop-in circle for curiosity alone."
+  },
+  {
+    icon: "book",
+    question: "I want to learn the art. Where should I begin?",
+    answer: "Those drawn to study may declare their intent through The Conservatory of Conjury. The Conservatory is the society's path of instruction. It is distinct from chapter admission, and it is open to sincere students wherever they live."
+  },
+  {
+    icon: "stage",
+    question: "I am hosting an event in San Diego and need a performer. Where should I inquire?",
+    answer: "Hosts seeking a performer for a San Diego wedding, corporate evening, or private gathering should use the booking page. That inquiry is separate from fellowship, petition, and the life of the chapter."
+  },
+  {
+    icon: "globe",
+    question: "Is San Diego the whole of the society, or one chapter within it?",
+    answer: "San Diego is the society's founding Western chapter. The society itself is a global fellowship of practitioners. Local visitors seeking the chapter should remain on this page. Those seeking a performer in San Diego should inquire through the booking page."
+  }
+];
+
+const chapterSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${chapterPageUrl}#chapter`,
+  "name": "San Diego Magic Club",
+  "description": "San Diego magic club of a secret society: the founding Western chapter, devoted to the art behind closed doors.",
+  "url": chapterPageUrl,
+  "image": new URL(hero.src, Astro.site).href,
+  "areaServed": {
+    "@type": "City",
+    "name": "San Diego"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "San Diego",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+  },
+  "parentOrganization": {
+    "@id": "https://www.parloursociety.org/#organization"
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": chapterPageUrl,
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+---
+
+<Layout
+  title="San Diego Magic Club | Secret Society of Magicians"
+  description="San Diego magic club of a secret society: the founding Western chapter, devoted to the art behind closed doors."
+  keywords="San Diego magic club, San Diego society of magicians, secret society of magic San Diego, private magic fellowship San Diego, conjuring fellowship San Diego"
+  ogUrl="https://www.parloursociety.org/san-diego-magic-club/"
+  breadcrumbName="San Diego Magic Club"
+  ogImage={new URL(hero.src, Astro.site).href}
+  ogImageWidth={hero.width}
+  ogImageHeight={hero.height}
+  preloadImageSrcset={hero.srcset}
+  structuredData={[chapterSchema, faqSchema]}
+>
+    <section class="hero-section content-hero">
+        <CoverPhoto {...hero} eager alt="A formally dressed practitioner holding a deck of playing cards" />
+        <div class="content-container">
+            <h1>San Diego Chapter</h1>
+            <p class="lead">The founding Western fellowship</p>
+        </div>
+    </section>
+
+    <section class="content-info">
+        <div class="content-container">
+            <h2>The Founding Western Chapter</h2>
+            <div class="content-row">
+                <div class="content-col content-col-full">
+                    <div class="content-details-card">
+                        <h3>A Fellowship of the Art, Kept in San Diego</h3>
+                        <p>The Parlour is a secret society of practitioners. San Diego is its founding Western chapter — the place where the westward line of the art took root, and where the fellowship still keeps its oldest local charge. This is not a public society. It is a brotherhood of those who have given years to the craft and who understand that the art is diminished when it is treated as a pastime.</p>
+                        <p>The chapter does not advertise weekly public meetings. It does not publish a roster, a founding date for public record, or a count of those within. What can be said is simpler, and more exacting: serious practitioners in San Diego who seek a fellowship of the art, rather than a casual circle, may make themselves known. The Council decides who is admitted.</p>
+                        <p>Those who wish to study may declare their intent through <a href="/learn/#conservatory-intent" class="open-contact-form">The Conservatory of Conjury</a>. Hosts who seek a performer for a San Diego occasion may <a href="/hire-magician/">hire a magician in San Diego</a>. The society itself is described on <a href="/the-society/">the society</a> page.</p>
+                        <p><em>The chapter is not a doorway flung open. It is a threshold, kept for those who already belong to the art.</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location-details">
+        <div class="content-container">
+            <div class="content-row">
+                <div class="content-col content-col-full">
+                    <h2>What Distinguishes the Fellowship</h2>
+                    <div class="content-details-card">
+                        <h3>Mastery, Discretion, and the Brotherhood</h3>
+                        <p>A serious conjuring fellowship is known by what it refuses as much as by what it keeps. It refuses the language of entertainment for its own sake. It refuses the habit of treating methods as curiosities to be spent in public. It asks, instead, that each practitioner carry the art with the same care a scholar gives a rare manuscript — studied in private, shared only among those who have earned the right to hear it.</p>
+                        <p>Within the San Diego chapter, the brotherhood is bound by craft and by oath. Practitioners gather in private. Knowledge moves from hand to hand. The standard is not novelty. It is mastery of sleight of hand, mentalism, presentation, and the quieter disciplines that make the impossible appear inevitable. Those who seek only a social evening will not find their measure here. Those who have already given years to the art may recognize the fellowship at once.</p>
+                        <p>The path of admission is set out on the <a href="/membership/">membership</a> page. The private life of the society is glimpsed through its <a href="/gatherings/">gatherings</a>. Neither page offers a public meeting time, because none is kept for the uninitiated.</p>
+                        <p><em>Those who belong, know. Those who seek the fellowship must prove they are worthy of the secrets within.</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="chapter-faq" class="magic-arts-section hire-faq-section">
+        <div class="container">
+            <h2>Questions from San Diego</h2>
+            <p class="section-intro">Searchers often arrive with practical questions. These answers keep the chapter honest: what it is, what it is not, and where a sincere inquiry should go.</p>
+            <div class="hire-faq-list">
+                {faqs.map((faq) => (
+                    <article class="hire-faq-item">
+                        <div class="art-icon"><Icon name={faq.icon} size={28} /></div>
+                        <div>
+                            <h3>{faq.question}</h3>
+                            <p>{faq.answer}</p>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="attending-info">
+        <div class="content-container">
+            <h2>The Path from San Diego</h2>
+            <div class="content-row content-align-center">
+                <div class="content-col content-col-full">
+                    <div class="attendance-info" style="text-align: center; max-width: 720px; margin: 0 auto;">
+                        <p>If the art calls to you — if you have spent years in pursuit of the impossible and seek a fellowship that treats conjury as a sacred discipline — then perhaps it is time to make yourself known. Learners may declare their intent to the Conservatory. Hosts in San Diego who need a performer may inquire through the booking page.</p>
+                        <p>This is not a public invitation to a weekly meeting. It is a quieter threshold, kept for those who already understand the weight of the art.</p>
+                        <p class="content-mt-medium cta-mobile-center"><a href="/learn/#conservatory-intent" class="content-btn open-contact-form">Declare Your Intent</a></p>
+                        <p class="content-mt-medium cta-mobile-center"><a href="/hire-magician/" class="content-btn">Hire a Magician in San Diego</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <SectionDivider type="wave" />
+</Layout>
