@@ -91,10 +91,6 @@
     document.body.setAttribute("data-hide-footer", hideFooter ? "true" : "false");
   }
 
-  // Page-specific head tags. Layout always emits these on a direct load; AJAX
-  // swaps used to update only <title> and the meta description, which left
-  // Open Graph, Twitter, canonical, keywords, robots, JSON-LD, and image
-  // preloads from the first page that was loaded.
   var PAGE_HEAD_SELECTOR = [
     "meta[name='description']",
     "meta[name='keywords']",
@@ -178,7 +174,6 @@
           });
         }
 
-        // Keep the live document head aligned with a direct load of this page.
         syncDocumentHead(doc);
 
         // Keep footer visibility in sync with the fetched page. The footer sits
