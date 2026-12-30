@@ -91,6 +91,36 @@
     document.body.setAttribute("data-hide-footer", hideFooter ? "true" : "false");
   }
 
+  // Page-specific head tags. Layout always emits these on a direct load; AJAX
+  // swaps used to update only <title> and the meta description, which left
+  // Open Graph, Twitter, canonical, keywords, robots, JSON-LD, and image
+  // preloads from the first page that was loaded.
+  var PAGE_HEAD_SELECTOR = [
+    "meta[name='description']",
+    "meta[name='keywords']",
+    "meta[name='robots']",
+    "link[rel='canonical']",
+    "meta[property^='og:']",
+    "meta[name^='twitter:']",
+    "script[type='application/ld+json']",
+    "link[rel='preload'][as='image']"
+  ].join(",");
+
+  function syncDocumentHead(doc) {
+    if (!doc || !doc.head) return;
+
+    var newTitle = doc.querySelector("title");
+    if (newTitle) document.title = newTitle.textContent;
+
+    document.head.querySelectorAll(PAGE_HEAD_SELECTOR).forEach(function (el) {
+      el.parentNode.removeChild(el);
+    });
+
+    doc.head.querySelectorAll(PAGE_HEAD_SELECTOR).forEach(function (el) {
+      document.head.appendChild(document.importNode(el, true));
+    });
+  }
+
   function performTransition(url, options) {
     var fromPopstate = options && options.fromPopstate;
     if (_navigating) {
@@ -148,16 +178,8 @@
           });
         }
 
-        // Update <title>
-        var newTitle = doc.querySelector("title");
-        if (newTitle) document.title = newTitle.textContent;
-
-        // Update meta description
-        var newDesc = doc.querySelector("meta[name='description']");
-        var curDesc = document.querySelector("meta[name='description']");
-        if (newDesc && curDesc) {
-          curDesc.setAttribute("content", newDesc.getAttribute("content"));
-        }
+        // Keep the live document head aligned with a direct load of this page.
+        syncDocumentHead(doc);
 
         // Keep footer visibility in sync with the fetched page. The footer sits
         // outside <main>, so swapping main alone would leave the previous page's footer.
