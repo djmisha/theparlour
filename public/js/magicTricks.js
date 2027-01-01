@@ -125,13 +125,15 @@ window.resetPageFlip = function () {
     stage.style.transformOrigin = "";
   }
   document.documentElement.style.overflow = "";
-  window._pageFlipRunning = false;
+  window._pageFlipActive = false;
+  window._pageFlipReturning = false;
 };
 
 function flipPageEffect() {
   var stage = document.getElementById("page-stage");
-  if (!stage || window._pageFlipRunning) return;
-  window._pageFlipRunning = true;
+  if (!stage || window._pageFlipActive) return;
+  window._pageFlipActive = true;
+  window._pageFlipReturning = false;
   window._pageFlipTimers = [];
   var originY = window.pageYOffset + window.innerHeight / 2;
   stage.style.transformOrigin = "50% " + originY + "px";
@@ -139,22 +141,154 @@ function flipPageEffect() {
   document.documentElement.style.overflow = "hidden";
   void stage.offsetWidth;
   stage.style.transform = "rotate(180deg)";
+}
+
+function undoPageFlip() {
+  var stage = document.getElementById("page-stage");
+  if (!stage || !window._pageFlipActive || window._pageFlipReturning) return;
+  window._pageFlipReturning = true;
+  stage.style.transition = "transform 0.9s ease";
+  stage.style.transform = "rotate(0deg)";
+  window._pageFlipTimers = window._pageFlipTimers || [];
   window._pageFlipTimers.push(
     setTimeout(function () {
-      stage.style.transform = "rotate(0deg)";
-      window._pageFlipTimers.push(
-        setTimeout(function () {
-          window.resetPageFlip();
-        }, 900)
-      );
-    }, 3900)
+      window.resetPageFlip();
+    }, 900)
   );
 }
 
-window._eyeEffects = [sparkleEffect, spinTextEffect, flipPageEffect];
+window.resetPageVanish = function () {
+  (window._pageVanishTimers || []).forEach(function (id) {
+    clearTimeout(id);
+  });
+  window._pageVanishTimers = [];
+  var stage = document.getElementById("page-stage");
+  if (stage) {
+    stage.style.transition = "";
+    stage.style.opacity = "";
+    stage.style.visibility = "";
+    stage.style.pointerEvents = "";
+  }
+  var backdrop = document.getElementById("owl-vanish-backdrop");
+  if (backdrop) backdrop.remove();
+  var home = window._vanishPerchHome;
+  var perch = document.querySelector(".owl-perch");
+  if (perch && home && home.parent) {
+    if (home.placeholder && home.placeholder.parentNode) {
+      home.placeholder.parentNode.replaceChild(perch, home.placeholder);
+    } else if (perch.parentNode !== home.parent) {
+      home.parent.appendChild(perch);
+    }
+    perch.style.position = "";
+    perch.style.top = "";
+    perch.style.left = "";
+    perch.style.width = "";
+    perch.style.height = "";
+    perch.style.zIndex = "";
+  }
+  window._vanishPerchHome = null;
+  var watcher = document.querySelector(".owl-watcher");
+  if (watcher) {
+    watcher.style.opacity = "";
+    watcher.style.pointerEvents = "";
+    watcher.style.transition = "";
+  }
+  window._pageVanishActive = false;
+  window._pageVanishReturning = false;
+};
+
+function vanishFadeMs() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700;
+}
+
+function vanishPageEffect(owl) {
+  var stage = document.getElementById("page-stage");
+  if (!stage || window._pageVanishActive) return;
+  window._pageVanishActive = true;
+  window._pageVanishReturning = false;
+  window._pageVanishTimers = [];
+  var fadeMs = vanishFadeMs();
+  var backdrop = document.getElementById("owl-vanish-backdrop");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.id = "owl-vanish-backdrop";
+    document.body.appendChild(backdrop);
+  }
+  backdrop.style.cssText =
+    "position:fixed;inset:0;background:#0a0a0a;z-index:19990;opacity:0;pointer-events:none;" +
+    (fadeMs ? "transition:opacity " + fadeMs + "ms ease;" : "");
+  var perch = document.querySelector(".owl-perch");
+  var watcher = document.querySelector(".owl-watcher");
+  if (owl && owl.classList.contains("owl-perch") && perch) {
+    var rect = perch.getBoundingClientRect();
+    var placeholder = document.createElement("div");
+    placeholder.style.width = rect.width + "px";
+    placeholder.style.height = rect.height + "px";
+    placeholder.style.flexShrink = "0";
+    window._vanishPerchHome = {
+      parent: perch.parentNode,
+      placeholder: placeholder,
+    };
+    perch.parentNode.insertBefore(placeholder, perch);
+    document.body.appendChild(perch);
+    perch.style.position = "fixed";
+    perch.style.top = rect.top + "px";
+    perch.style.left = rect.left + "px";
+    perch.style.width = rect.width + "px";
+    perch.style.height = rect.height + "px";
+    perch.style.zIndex = "20001";
+  }
+  if (watcher && owl !== watcher) {
+    watcher.style.transition = fadeMs ? "opacity " + fadeMs + "ms ease" : "none";
+    watcher.style.opacity = "0";
+    watcher.style.pointerEvents = "none";
+  }
+  stage.style.pointerEvents = "none";
+  stage.style.transition = fadeMs ? "opacity " + fadeMs + "ms ease" : "none";
+  void stage.offsetWidth;
+  backdrop.style.opacity = "1";
+  stage.style.opacity = "0";
+  window._pageVanishTimers.push(
+    setTimeout(function () {
+      if (window._pageVanishActive && !window._pageVanishReturning) {
+        stage.style.visibility = "hidden";
+      }
+    }, fadeMs)
+  );
+}
+
+function undoPageVanish() {
+  var stage = document.getElementById("page-stage");
+  if (!stage || !window._pageVanishActive || window._pageVanishReturning) return;
+  window._pageVanishReturning = true;
+  var fadeMs = vanishFadeMs();
+  var backdrop = document.getElementById("owl-vanish-backdrop");
+  var watcher = document.querySelector(".owl-watcher");
+  stage.style.visibility = "";
+  stage.style.transition = fadeMs ? "opacity " + fadeMs + "ms ease" : "none";
+  if (backdrop) {
+    backdrop.style.transition = fadeMs ? "opacity " + fadeMs + "ms ease" : "";
+    backdrop.style.opacity = "0";
+  }
+  if (watcher) {
+    watcher.style.transition = fadeMs ? "opacity " + fadeMs + "ms ease" : "none";
+    watcher.style.opacity = "";
+    watcher.style.pointerEvents = "";
+  }
+  stage.style.opacity = "1";
+  window._pageVanishTimers = window._pageVanishTimers || [];
+  window._pageVanishTimers.push(
+    setTimeout(function () {
+      window.resetPageVanish();
+    }, fadeMs)
+  );
+}
+
+window._eyeEffects = [sparkleEffect, spinTextEffect, flipPageEffect, vanishPageEffect];
 
 window.setupMagicTricks = function () {
   window.resetPageFlip();
+  window.resetPageVanish();
   if (typeof window.clearPageTextSpin === "function") {
     window.clearPageTextSpin();
   }
@@ -205,10 +339,19 @@ window.setupMagicTricks = function () {
     .off("click.sparkle")
     .on("click.sparkle", function (e) {
       e.preventDefault();
+      if (window._pageFlipReturning || window._pageVanishReturning) return;
+      if (window._pageFlipActive) {
+        undoPageFlip();
+        return;
+      }
+      if (window._pageVanishActive) {
+        undoPageVanish();
+        return;
+      }
       if (window._eyeEffectBusy) return;
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var effects = reduceMotion
-        ? [sparkleEffect]
+        ? [sparkleEffect, vanishPageEffect]
         : window._eyeEffects && window._eyeEffects.length
           ? window._eyeEffects
           : null;
@@ -224,11 +367,13 @@ window.setupMagicTricks = function () {
       if (!pool.length) pool = effects;
       var effect = pool[Math.floor(Math.random() * pool.length)];
       window._lastEyeEffect = effect;
+      if (effect === flipPageEffect || effect === vanishPageEffect) {
+        effect(this);
+        return;
+      }
       window._eyeEffectBusy = true;
       effect();
-      var duration = 1200;
-      if (effect === spinTextEffect) duration = 5000;
-      if (effect === flipPageEffect) duration = 4800;
+      var duration = effect === spinTextEffect ? 5000 : 1200;
       window._eyeEffectBusyTimer = setTimeout(function () {
         window._eyeEffectBusy = false;
         window._eyeEffectBusyTimer = null;
