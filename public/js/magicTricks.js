@@ -124,7 +124,6 @@ window.resetPageFlip = function () {
     stage.style.transform = "";
     stage.style.transformOrigin = "";
   }
-  document.documentElement.style.overflow = "";
   window._pageFlipActive = false;
   window._pageFlipReturning = false;
 };
@@ -135,10 +134,8 @@ function flipPageEffect() {
   window._pageFlipActive = true;
   window._pageFlipReturning = false;
   window._pageFlipTimers = [];
-  var originY = window.pageYOffset + window.innerHeight / 2;
-  stage.style.transformOrigin = "50% " + originY + "px";
+  stage.style.transformOrigin = "center center";
   stage.style.transition = "transform 0.9s ease";
-  document.documentElement.style.overflow = "hidden";
   void stage.offsetWidth;
   stage.style.transform = "rotate(180deg)";
 }
