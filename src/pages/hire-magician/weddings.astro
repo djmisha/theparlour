@@ -1,0 +1,280 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import HireMagicianForm from "../../components/HireMagicianForm.astro";
+import CoverPhoto from "../../components/CoverPhoto.astro";
+import { coverImage } from "../../data/images";
+import heroPhoto from "../../assets/images/hero-membership.jpg";
+import experiencePhoto from "../../assets/images/experience.jpg";
+
+const hero = await coverImage(heroPhoto);
+const experienceImage = await coverImage(experiencePhoto);
+
+const pageUrl = "https://www.parloursociety.org/hire-magician/weddings/";
+
+const faqs = [
+  {
+    icon: "masks",
+    question: "What does a wedding magician in San Diego do during cocktail hour?",
+    answer: "During cocktail hour a wedding magician usually roams. While photographs are taken, guests have something to gather around besides the bar. The performer works with small groups, keeps each piece short, and stays out of the couple's timeline."
+  },
+  {
+    icon: "spade",
+    question: "Can a wedding magician continue into the reception?",
+    answer: "Yes, if the timeline allows. Table-to-table close-up can continue through dinner. A parlor show works when the couple wants one featured performance after the meal, with guests seated and the room turned toward a single performer."
+  },
+  {
+    icon: "clipboard",
+    question: "Will a wedding magician interrupt toasts, dinner service, or the first dance?",
+    answer: "No. The work is planned around those moments. Cocktail hour is the usual window. Reception magic, when requested, sits in a gap the couple names, such as after dinner and before dancing."
+  },
+  {
+    icon: "people",
+    question: "How many guests can one wedding magician cover?",
+    answer: "One close-up magician is ideal for intimate and mid-size weddings, moving from group to group so guests can see the work clearly. Larger receptions may call for a second performer or a parlor format. Share the guest count and we will recommend coverage."
+  },
+  {
+    icon: "cash",
+    question: "How does pricing work for a wedding magician in San Diego?",
+    answer: "Every booking is a custom quote based on performance format, duration, and guest count. Share those details in the inquiry and we will match a performer and confirm a figure for your event."
+  },
+  {
+    icon: "globe",
+    question: "Which San Diego areas do you cover for weddings?",
+    answer: "All of San Diego County, including Downtown and the Gaslamp Quarter, La Jolla, Del Mar, Coronado, North County, Rancho Santa Fe, and greater San Diego County."
+  }
+];
+
+const testimonials = [
+  {
+    quote: "My aunt called me the next day just to talk about him—she made him repeat a trick three times and still couldn't figure it out. Our guests are still bringing it up months later. Totally worth it.",
+    name: "Rachel & Tom",
+    detail: "Wedding"
+  },
+  {
+    quote: "I'm not usually into magic but this guy is legit—he did this thing with my wedding ring that I still can't explain. Our photographer got some great shots of people's reactions. Made the cocktail hour way more fun than just standing around.",
+    name: "Mike S.",
+    detail: "Wedding"
+  }
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${pageUrl}#service`,
+  "name": "Wedding Magician San Diego",
+  "description": "Wedding magician in San Diego for cocktail hour, receptions, and guest entertainment between the moments of the day.",
+  "url": pageUrl,
+  "serviceType": [
+    "Close-up magic",
+    "Roaming magic",
+    "Stage magic"
+  ],
+  "category": "Weddings",
+  "areaServed": "San Diego County, CA",
+  "provider": {
+    "@id": "https://www.parloursociety.org/#organization"
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": pageUrl,
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+---
+
+<Layout
+  title="Wedding Magician San Diego | Reception Magic"
+  description="Book a wedding magician in San Diego for cocktail hour and receptions. Roaming close-up magic while guests gather."
+  keywords="wedding magician San Diego, wedding magician in San Diego, wedding reception magician San Diego, wedding cocktail hour magician San Diego, wedding close-up magician San Diego"
+  ogUrl={pageUrl}
+  ogImage={new URL(hero.src, Astro.site).href}
+  ogImageWidth={hero.width}
+  ogImageHeight={hero.height}
+  preloadImageSrcset={hero.srcset}
+  structuredData={[serviceSchema, faqSchema]}
+  hideFooter={true}
+  breadcrumbName="Wedding Magician San Diego"
+>
+    <section class="hero-section content-hero">
+        <CoverPhoto {...hero} eager alt="Burning playing cards suspended above an open hand, for a San Diego wedding" />
+        <div class="content-container">
+            <p class="lead">COCKTAIL HOUR AND THE RECEPTION</p>
+            <h1>Wedding Magician in San Diego</h1>
+            <p class="lead">Wedding magician in San Diego for cocktail hour, the reception, and the waits between</p>
+            <p class="content-mt-medium cta-mobile-center"><a href="#inquire" class="content-btn">Request a Performer</a></p>
+        </div>
+    </section>
+
+    <section class="content-info">
+        <div class="content-container">
+            <h2>Hire a Wedding Magician in San Diego</h2>
+            <div class="content-row">
+                <div class="content-col content-col-full">
+                    <div class="content-details-card">
+                        <p>A wedding magician in San Diego is usually booked for the hour when the couple is away for photographs and guests are waiting with a drink. Roaming close-up magic gives those guests a shared moment, then leaves the timeline intact for the entrance, the meal, the toasts, and the dances. The performer is matched from trusted local magicians of the society. Send the date, venue, and guest count in the form below.</p>
+                        <p>Wedding magic is not a reception act that competes with the couple. It is guest entertainment placed in the gaps the day already has. If you are still choosing among event types, start with <a href="/hire-magician/">hire a magician in San Diego</a>. Company hosts can read about a <a href="/hire-magician/corporate-events/">corporate magician in San Diego</a>. Hosts booking strolling close-up for a mixer or gala can read about a <a href="/hire-magician/close-up-cocktail-hour/">close-up magician in San Diego</a>.</p>
+                        <p><em>Between ceremony and reception, the evening needs a pulse.</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="magic-arts-section">
+        <div class="container">
+            <h2>Where a Wedding Magician Sits in the Day</h2>
+            <p class="section-intro">A wedding day is full of waits: photographs, the room flip, dinner service, the pause before dancing. A wedding magician belongs in those waits. The ceremony, the toasts, and the first dance stay untouched.</p>
+            <div class="art-forms-container">
+                <div class="art-form">
+                    <div class="art-icon"><Icon name="masks" size={36} /></div>
+                    <h3>Cocktail Hour</h3>
+                    <p>This is the usual booking. Guests are standing, the couple is often elsewhere, and the bar alone does not hold a mixed crowd of family and friends. The magician moves from group to group until the reception begins.</p>
+                </div>
+                <div class="art-form">
+                    <div class="art-icon"><Icon name="spade" size={36} /></div>
+                    <h3>Dinner at the Reception</h3>
+                    <p>If the timeline allows, table-to-table close-up can continue once guests are seated. Each table sees a short piece, then returns to dinner. The performer stays clear of service, speeches, and the head table's schedule.</p>
+                </div>
+                <div class="art-form">
+                    <div class="art-icon"><Icon name="stage" size={36} /></div>
+                    <h3>One Featured Parlor Set</h3>
+                    <p>Some couples want a single shared performance after the meal. A parlor show fits when guests are seated and the room can turn toward one performer before dancing begins. It is a different booking from roaming cocktail hour work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-info hire-event-section">
+        <div class="content-container">
+            <h2>Guest Entertainment Between Wedding Moments</h2>
+            <p class="hire-section-lead">The right wedding magician follows the venue, the guest list, and the hours the couple will be away. A lawn in Coronado, a terrace in Del Mar, and a reception in Rancho Santa Fe do not ask for the same coverage.</p>
+            <div class="hire-event-stack">
+                <article class="content-details-card hire-event-card">
+                    <h3>While Photographs Are Taken</h3>
+                    <p>Cocktail hour is often longer than couples expect. Relatives who do not know one another need a reason to stand together. A wedding magician gives them that reason without asking anyone to sit down or stop talking for long. When the couple returns, the performer steps back.</p>
+                    <p><em>The couple is away. The guests are not left with an empty hour.</em></p>
+                </article>
+                <article class="content-details-card hire-event-card">
+                    <h3>Mixed Ages and Mixed Circles</h3>
+                    <p>A wedding guest list often puts grandparents, college friends, and coworkers in the same cocktail hour. Close-up magic works because it does not require a shared taste in music or a willingness to dance. Each small group can watch, react, and keep talking. Share any notes about older guests or a very young wedding party, and we will match accordingly.</p>
+                    <p><em>The work has to read for the whole guest list, not only for the wedding party.</em></p>
+                </article>
+                <article class="content-details-card hire-event-card">
+                    <h3>Coverage Across San Diego County</h3>
+                    <p>Wedding bookings cover San Diego County, including Coronado, Del Mar, La Jolla, Rancho Santa Fe, Downtown, and North County. One magician suits intimate and mid-size weddings. Larger receptions may need a second performer or a parlor format. Close-up and roaming sets need little beyond comfortable guest flow.</p>
+                    <p><em>The venue sets the pace. The performer follows it.</em></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience-magic-section">
+        <CoverPhoto {...experienceImage} alt="Close-up portrait of a performer framed by warm points of light" />
+        <div class="container">
+            <h2>How We Match a Wedding Magician</h2>
+            <p class="section-intro">Bookings are matched with trusted local magicians from the society. The match follows the couple, the venue, and the hours the performer is needed.</p>
+            <div class="magic-experience-content">
+                <div class="magic-experience-text">
+                    <div class="magic-benefit-cards">
+                        <div class="magic-benefit-card">
+                            <span class="benefit-icon"><Icon name="star" size={24} /></span>
+                            <h3>Guest-Facing, Couple-Aware</h3>
+                            <p>The performer works with the guest list, then steps aside when the couple returns and the formal moments begin.</p>
+                        </div>
+                        <div class="magic-benefit-card">
+                            <span class="benefit-icon"><Icon name="eye" size={24} /></span>
+                            <h3>Timeline Before Format</h3>
+                            <p>Cocktail hour, dinner, or a parlor set is recommended from the wedding schedule you share, including photo time and dinner service.</p>
+                        </div>
+                        <div class="magic-benefit-card">
+                            <span class="benefit-icon"><Icon name="lock" size={24} /></span>
+                            <h3>Venue Flow</h3>
+                            <p>Roaming cocktail hour magic needs little beyond space for guests to gather. A parlor set may need a clear area once everyone is seated.</p>
+                        </div>
+                        <div class="magic-benefit-card">
+                            <span class="benefit-icon"><Icon name="chain" size={24} /></span>
+                            <h3>Private Inquiry</h3>
+                            <p>Send the date, venue, and guest count through the form. We review the wedding and match a San Diego magician to the day.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="magic-arts-section hire-testimonials-section">
+        <div class="container">
+            <h2>What Wedding Hosts Remember</h2>
+            <p class="section-intro">These remarks come from San Diego weddings already shared on the booking page.</p>
+            <div class="hire-testimonial-grid">
+                {testimonials.map((item) => (
+                    <figure class="hire-testimonial-card">
+                        <blockquote>
+                            <p>“{item.quote}”</p>
+                        </blockquote>
+                        <figcaption>
+                            <cite>{item.name}</cite>
+                            <span>{item.detail}</span>
+                        </figcaption>
+                    </figure>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="magic-arts-section hire-faq-section">
+        <div class="container">
+            <h2>Wedding Magician San Diego FAQ</h2>
+            <p class="section-intro">These answers help a couple or planner match format, timing, and venue before the inquiry is sent.</p>
+            <div class="hire-faq-list">
+                {faqs.map((faq) => (
+                    <article class="hire-faq-item">
+                        <div class="art-icon"><Icon name={faq.icon} size={28} /></div>
+                        <div>
+                            <h3>{faq.question}</h3>
+                            <p>{faq.answer}</p>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="content-info hire-booking-section">
+        <div class="content-container">
+            <h2>Book a Wedding Magician in San Diego</h2>
+            <p class="hire-section-lead">Three short steps stand between the wedding date and a San Diego magician matched to the day.</p>
+            <ol class="hire-booking-steps">
+                <li class="hire-booking-step">
+                    <span class="hire-step-icon"><Icon name="step-1" size={36} /></span>
+                    <h3>Share the wedding day</h3>
+                    <p>Send the date, venue, guest count, and whether you want cocktail hour, dinner, a parlor set, or more than one of those.</p>
+                </li>
+                <li class="hire-booking-step">
+                    <span class="hire-step-icon"><Icon name="step-2" size={36} /></span>
+                    <h3>Receive the match</h3>
+                    <p>We match a trusted local magician to the timeline, the venue, and the guest list.</p>
+                </li>
+                <li class="hire-booking-step">
+                    <span class="hire-step-icon"><Icon name="step-3" size={36} /></span>
+                    <h3>Confirm and host</h3>
+                    <p>Confirm the details, then keep the day moving while the performer holds the hours you named.</p>
+                </li>
+            </ol>
+            <p class="content-mt-medium cta-mobile-center hire-booking-cta"><a href="#inquire" class="content-btn">Request a Performer</a></p>
+            <p class="section-intro">Return to <a href="/hire-magician/">hire a magician in San Diego</a>, or read about a <a href="/hire-magician/corporate-events/">corporate magician in San Diego</a> and a <a href="/hire-magician/close-up-cocktail-hour/">close-up cocktail hour magician</a>.</p>
+        </div>
+    </section>
+
+    <HireMagicianForm />
+</Layout>

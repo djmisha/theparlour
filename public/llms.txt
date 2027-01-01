@@ -15,6 +15,9 @@ The public site is split by intent. Global pages describe the society, membershi
 - [Home](https://www.parloursociety.org/): The global society of magicians and conservatory of conjury
 - [San Diego Magic Club](https://www.parloursociety.org/san-diego-magic-club/): The founding Western chapter of the society in San Diego
 - [Hire a Magician](https://www.parloursociety.org/hire-magician/): Hire a magician in San Diego for corporate events, weddings, and private parties
+- [Corporate Magician San Diego](https://www.parloursociety.org/hire-magician/corporate-events/): Corporate magician in San Diego for company parties, client events, conferences, and trade show booths
+- [Wedding Magician San Diego](https://www.parloursociety.org/hire-magician/weddings/): Wedding magician in San Diego for cocktail hour, receptions, and guest entertainment between moments
+- [Close-Up Magician San Diego](https://www.parloursociety.org/hire-magician/close-up-cocktail-hour/): Close-up magician and cocktail hour magician in San Diego for mixers, private parties, and galas
 - [The Society](https://www.parloursociety.org/the-society/): About The Parlour — its history, mission, and what makes it unlike any other magic organization
 - [Membership](https://www.parloursociety.org/membership/): How membership works — an invitation-only, merit-based process
 - [Gatherings](https://www.parloursociety.org/gatherings/): Private gatherings and sacred convocations of The Society

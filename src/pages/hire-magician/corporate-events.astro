@@ -1,0 +1,280 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import HireMagicianForm from "../../components/HireMagicianForm.astro";
+import CoverPhoto from "../../components/CoverPhoto.astro";
+import { coverImage } from "../../data/images";
+import heroPhoto from "../../assets/images/hero-membership.jpg";
+import experiencePhoto from "../../assets/images/experience.jpg";
+
+const hero = await coverImage(heroPhoto);
+const experienceImage = await coverImage(experiencePhoto);
+
+const pageUrl = "https://www.parloursociety.org/hire-magician/corporate-events/";
+
+const faqs = [
+  {
+    icon: "people",
+    question: "What does a corporate magician in San Diego do at a company event?",
+    answer: "A corporate magician usually works with the room rather than stopping it. At a mixer or holiday party the performer moves from group to group. At a seated client dinner the work happens table to table. A parlor or stage set is used when the program needs one shared performance."
+  },
+  {
+    icon: "clipboard",
+    question: "Can a corporate magician work a conference reception or trade show booth?",
+    answer: "Yes. Close-up magic can give conference guests a reason to gather during a reception, and it can hold a small crowd at a booth. Share the booth size, aisle traffic, and whether the performer should stay in one place or cover a wider reception."
+  },
+  {
+    icon: "globe",
+    question: "Which San Diego areas do you cover for corporate events?",
+    answer: "All of San Diego County, including Downtown and the Gaslamp Quarter, La Jolla, Del Mar, Coronado, North County, Rancho Santa Fe, and greater San Diego County."
+  },
+  {
+    icon: "cash",
+    question: "How does pricing work for a corporate magician in San Diego?",
+    answer: "Every booking is a custom quote based on performance format, duration, and guest count. Share those details in the inquiry and we will match a performer and confirm a figure for your event."
+  },
+  {
+    icon: "stage",
+    question: "How far in advance should we book a corporate magician?",
+    answer: "We recommend 4 to 8 weeks for peak weekend dates. Last-minute private requests are accommodated when possible."
+  },
+  {
+    icon: "masks",
+    question: "What should we include in a corporate booking inquiry?",
+    answer: "Include the date, venue, guest count, and the shape of the event: holiday party, client dinner, conference reception, team gathering, or trade show booth. Note whether guests will be standing, seated, or moving between the two, and whether the program already has a speaker or awards segment."
+  }
+];
+
+const testimonials = [
+  {
+    quote: "He walked around doing close-up magic during dinner and I watched our CFO—who never smiles—absolutely lose it when a card appeared in his wallet. Everyone kept asking how he did it.",
+    name: "David Chen",
+    detail: "Biotech Innovations SD · Corporate Event"
+  },
+  {
+    quote: "I was skeptical about hiring a magician for our client appreciation dinner, but our VP insisted. One of our newer clients said it was the best corporate event he'd been to. Definitely hiring him again.",
+    name: "Jennifer M.",
+    detail: "Pacific Coast Ventures · Corporate Event"
+  }
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${pageUrl}#service`,
+  "name": "Corporate Magician San Diego",
+  "description": "Corporate magician in San Diego for company parties, holiday parties, client events, conferences, trade show booths, and team events.",
+  "url": pageUrl,
+  "serviceType": [
+    "Close-up magic",
+    "Roaming magic",
+    "Stage magic"
+  ],
+  "category": "Corporate events",
+  "areaServed": "San Diego County, CA",
+  "provider": {
+    "@id": "https://www.parloursociety.org/#organization"
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": pageUrl,
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+---
+
+<Layout
+  title="Corporate Magician San Diego | Company Events"
+  description="Book a corporate magician in San Diego for company parties, client dinners, conferences, and trade show booths."
+  keywords="corporate magician San Diego, corporate magician in San Diego, company party magician San Diego, holiday party magician San Diego, conference magician San Diego, trade show magician San Diego"
+  ogUrl={pageUrl}
+  ogImage={new URL(hero.src, Astro.site).href}
+  ogImageWidth={hero.width}
+  ogImageHeight={hero.height}
+  preloadImageSrcset={hero.srcset}
+  structuredData={[serviceSchema, faqSchema]}
+  hideFooter={true}
+  breadcrumbName="Corporate Magician San Diego"
+>
+    <section class="hero-section content-hero">
+        <CoverPhoto {...hero} eager alt="Burning playing cards suspended above an open hand, for a San Diego corporate event" />
+        <div class="content-container">
+            <p class="lead">COMPANY PARTIES, CLIENT DINNERS, AND CONFERENCES</p>
+            <h1>Corporate Magician in San Diego</h1>
+            <p class="lead">Corporate magician in San Diego for company parties, client events, and conferences</p>
+            <p class="content-mt-medium cta-mobile-center"><a href="#inquire" class="content-btn">Request a Performer</a></p>
+        </div>
+    </section>
+
+    <section class="content-info">
+        <div class="content-container">
+            <h2>Hire a Corporate Magician in San Diego</h2>
+            <div class="content-row">
+                <div class="content-col content-col-full">
+                    <div class="content-details-card">
+                        <p>A corporate magician in San Diego is booked when a company wants guests talking to one another, not waiting through a quiet reception. The performer is matched from trusted local magicians of the society, then fitted to the evening: a holiday party in the Gaslamp, a client dinner in La Jolla, a conference reception downtown, or a trade show booth that needs a reason for people to stop. Share the date and guest count in the form below, and we will recommend the format.</p>
+                        <p>A corporate booking is not a stage show dropped into a ballroom. It is a performer chosen for the way this particular room will actually move. If the occasion is not a company event, start with <a href="/hire-magician/">hire a magician in San Diego</a>. Wedding hosts can read about a <a href="/hire-magician/weddings/">wedding magician in San Diego</a>. Hosts who want strolling close-up at a mixer or gala can read about a <a href="/hire-magician/close-up-cocktail-hour/">close-up magician in San Diego</a>.</p>
+                        <p><em>The agenda stays intact. The room leaves with something to talk about.</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="magic-arts-section">
+        <div class="container">
+            <h2>Where a Corporate Magician Fits the Agenda</h2>
+            <p class="section-intro">The useful question is not whether magic belongs at a company event. It is which hour of the event the magician should hold. Arrival, dinner, and a seated program each ask for different work.</p>
+            <div class="art-forms-container">
+                <div class="art-form">
+                    <div class="art-icon"><Icon name="masks" size={36} /></div>
+                    <h3>Arrival and Networking</h3>
+                    <p>Roaming close-up magic works while guests collect drinks and find colleagues. The performer joins a small group, finishes a short piece, and moves on. No microphone. No paused agenda. People who arrived alone have an easy way into conversation.</p>
+                </div>
+                <div class="art-form">
+                    <div class="art-icon"><Icon name="spade" size={36} /></div>
+                    <h3>Client Dinners and Team Meals</h3>
+                    <p>Table-to-table close-up suits a seated dinner. Each table sees the work inches away, then returns to the meal. This is often the stronger choice for a client appreciation evening or a smaller team dinner in La Jolla or Del Mar.</p>
+                </div>
+                <div class="art-form">
+                    <div class="art-icon"><Icon name="stage" size={36} /></div>
+                    <h3>Awards, Programs, and Booths</h3>
+                    <p>A parlor or stage set fits an awards evening that wants one shared finale after the program. At a trade show booth, close-up magic can hold a standing crowd in a small footprint. The booth does not need a stage. It needs a performer who can reset quickly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-info hire-event-section">
+        <div class="content-container">
+            <h2>Company Parties, Client Events, and Trade Shows</h2>
+            <p class="hire-section-lead">A corporate magician in San Diego is not asked to do the same work at every gathering. Guest count, whether people are standing, and whether the event already has a program all change the recommendation.</p>
+            <div class="hire-event-stack">
+                <article class="content-details-card hire-event-card">
+                    <h3>Holiday Parties and Team Events</h3>
+                    <p>Holiday parties and team events usually keep guests on their feet. A roaming performer can cover the networking hour, then continue if dinner is served in the same space. Larger rooms may call for a second magician. Share the guest count, the venue, and whether leadership will speak, and we will recommend coverage.</p>
+                    <p><em>A shared moment gives colleagues something to carry into the rest of the evening.</em></p>
+                </article>
+                <article class="content-details-card hire-event-card">
+                    <h3>Client Events and Executive Dinners</h3>
+                    <p>Client events need a quieter presence. The magician should be easy to watch, easy to speak with, and gone before the conversation turns back to business. Close-up work at a cocktail reception, or table magic during dinner, both serve that brief. The host keeps the room. The guest remembers the evening.</p>
+                    <p><em>Discretion is part of the booking, not an extra.</em></p>
+                </article>
+                <article class="content-details-card hire-event-card">
+                    <h3>Conferences and Trade Show Booths</h3>
+                    <p>Conference receptions use roaming magic between sessions or after the last talk. Trade show booths usually need a performer who can stay near the booth, work with whoever steps in from the aisle, and keep the footprint small. Tell us the hall, the booth size, and the hours you need covered.</p>
+                    <p><em>Aisle traffic stops when something impossible happens at close range.</em></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience-magic-section">
+        <CoverPhoto {...experienceImage} alt="Close-up portrait of a performer framed by warm points of light" />
+        <div class="container">
+            <h2>How We Match a Corporate Magician</h2>
+            <p class="section-intro">Bookings are matched with trusted local magicians from the society. The match follows the company, the room, and the tone the host wants to keep.</p>
+            <div class="magic-experience-content">
+                <div class="magic-experience-text">
+                    <div class="magic-benefit-cards">
+                        <div class="magic-benefit-card">
+                            <span class="benefit-icon"><Icon name="star" size={24} /></span>
+                            <h3>Built for a Working Room</h3>
+                            <p>The performer has to hold executives, clients, and staff in the same evening without turning the event into a variety hour.</p>
+                        </div>
+                        <div class="magic-benefit-card">
+                            <span class="benefit-icon"><Icon name="eye" size={24} /></span>
+                            <h3>Format Follows the Agenda</h3>
+                            <p>Roaming, table-to-table, booth, or parlor work is recommended from the schedule you share, including any speaker or awards segment.</p>
+                        </div>
+                        <div class="magic-benefit-card">
+                            <span class="benefit-icon"><Icon name="lock" size={24} /></span>
+                            <h3>Venue Reality</h3>
+                            <p>Close-up and roaming sets need little beyond guest flow. A parlor set may need a clear area, lighting, and audio. Say which kind of room you have.</p>
+                        </div>
+                        <div class="magic-benefit-card">
+                            <span class="benefit-icon"><Icon name="chain" size={24} /></span>
+                            <h3>Private Inquiry</h3>
+                            <p>Send the date, venue, and guest count through the form. We review the company event and match a San Diego magician to it.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="magic-arts-section hire-testimonials-section">
+        <div class="container">
+            <h2>What Corporate Hosts Remember</h2>
+            <p class="section-intro">These remarks come from San Diego corporate events already shared on the booking page.</p>
+            <div class="hire-testimonial-grid">
+                {testimonials.map((item) => (
+                    <figure class="hire-testimonial-card">
+                        <blockquote>
+                            <p>“{item.quote}”</p>
+                        </blockquote>
+                        <figcaption>
+                            <cite>{item.name}</cite>
+                            <span>{item.detail}</span>
+                        </figcaption>
+                    </figure>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="magic-arts-section hire-faq-section">
+        <div class="container">
+            <h2>Corporate Magician San Diego FAQ</h2>
+            <p class="section-intro">These answers help a planner match format, timing, and venue before the inquiry is sent.</p>
+            <div class="hire-faq-list">
+                {faqs.map((faq) => (
+                    <article class="hire-faq-item">
+                        <div class="art-icon"><Icon name={faq.icon} size={28} /></div>
+                        <div>
+                            <h3>{faq.question}</h3>
+                            <p>{faq.answer}</p>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="content-info hire-booking-section">
+        <div class="content-container">
+            <h2>Book a Corporate Magician in San Diego</h2>
+            <p class="hire-section-lead">Three short steps stand between the company date and a San Diego magician matched to the room.</p>
+            <ol class="hire-booking-steps">
+                <li class="hire-booking-step">
+                    <span class="hire-step-icon"><Icon name="step-1" size={36} /></span>
+                    <h3>Share the company event</h3>
+                    <p>Send the date, venue, guest count, and whether this is a party, dinner, conference reception, or booth.</p>
+                </li>
+                <li class="hire-booking-step">
+                    <span class="hire-step-icon"><Icon name="step-2" size={36} /></span>
+                    <h3>Receive the match</h3>
+                    <p>We match a trusted local magician to the format, the crowd, and the tone the host wants to keep.</p>
+                </li>
+                <li class="hire-booking-step">
+                    <span class="hire-step-icon"><Icon name="step-3" size={36} /></span>
+                    <h3>Confirm and host</h3>
+                    <p>Confirm the details, then run the agenda while the performer works with the room.</p>
+                </li>
+            </ol>
+            <p class="content-mt-medium cta-mobile-center hire-booking-cta"><a href="#inquire" class="content-btn">Request a Performer</a></p>
+            <p class="section-intro">Return to <a href="/hire-magician/">hire a magician in San Diego</a>, or read about a <a href="/hire-magician/weddings/">wedding magician in San Diego</a> and a <a href="/hire-magician/close-up-cocktail-hour/">close-up cocktail hour magician</a>.</p>
+        </div>
+    </section>
+
+    <HireMagicianForm />
+</Layout>

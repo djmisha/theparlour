@@ -1,0 +1,283 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import HireMagicianForm from "../../components/HireMagicianForm.astro";
+import CoverPhoto from "../../components/CoverPhoto.astro";
+import { coverImage } from "../../data/images";
+import heroPhoto from "../../assets/images/hero-membership.jpg";
+import experiencePhoto from "../../assets/images/experience.jpg";
+
+const hero = await coverImage(heroPhoto);
+const experienceImage = await coverImage(experiencePhoto);
+
+const pageUrl = "https://www.parloursociety.org/hire-magician/close-up-cocktail-hour/";
+
+const faqs = [
+  {
+    icon: "spade",
+    question: "What does a close-up magician in San Diego do at cocktail hour?",
+    answer: "A close-up magician works inches from the guests. At cocktail hour the performer strolls, joins a small group, uses cards, coins, or a borrowed object, and moves on. There is no stage and no need to pause the room."
+  },
+  {
+    icon: "masks",
+    question: "Is a cocktail hour magician only for weddings?",
+    answer: "No. A cocktail hour magician also works mixers, private parties, and galas where guests are standing with drinks. Wedding cocktail hour is one setting. The format is roaming close-up magic for any gathering that stays in motion."
+  },
+  {
+    icon: "people",
+    question: "How many guests can one close-up magician handle?",
+    answer: "One close-up magician is ideal for intimate and mid-size gatherings, moving from group to group so guests can see the work clearly. Larger rooms may call for a second performer or a parlor or stage format. Share your guest count and we will recommend the right coverage."
+  },
+  {
+    icon: "stage",
+    question: "When is a close-up magician a better choice than a stage show?",
+    answer: "Close-up magic is the better choice when guests are standing, circulating, or seated at separate tables. A stage or parlor show fits when the whole room can sit and watch one performer together."
+  },
+  {
+    icon: "clipboard",
+    question: "What setup does a cocktail hour magician need?",
+    answer: "Close-up and roaming performances require little beyond a comfortable guest flow. No stage plot is required. Tell us whether guests will be standing, circulating, or seated at tables, and whether the room is indoors, outdoors, or split between the two."
+  },
+  {
+    icon: "cash",
+    question: "How does pricing work for a close-up magician in San Diego?",
+    answer: "Every booking is a custom quote based on performance format, duration, and guest count. Share those details in the inquiry and we will match a performer and confirm a figure for your event."
+  }
+];
+
+const testimonials = [
+  {
+    quote: "I'm not usually into magic but this guy is legit—he did this thing with my wedding ring that I still can't explain. Our photographer got some great shots of people's reactions. Made the cocktail hour way more fun than just standing around.",
+    name: "Mike S.",
+    detail: "Wedding"
+  },
+  {
+    quote: "He walked around doing close-up magic during dinner and I watched our CFO—who never smiles—absolutely lose it when a card appeared in his wallet. Everyone kept asking how he did it.",
+    name: "David Chen",
+    detail: "Biotech Innovations SD · Corporate Event"
+  }
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${pageUrl}#service`,
+  "name": "Close-Up Magician San Diego",
+  "description": "Close-up magician in San Diego for cocktail hour, mixers, private parties, and galas. Roaming strolling magic that moves with the room.",
+  "url": pageUrl,
+  "serviceType": [
+    "Close-up magic",
+    "Roaming magic"
+  ],
+  "category": [
+    "Cocktail hour",
+    "Private parties",
+    "Galas"
+  ],
+  "areaServed": "San Diego County, CA",
+  "provider": {
+    "@id": "https://www.parloursociety.org/#organization"
+  }
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": pageUrl,
+  "mainEntity": faqs.map((faq) => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+---
+
+<Layout
+  title="Close-Up Magician San Diego | Cocktail Hour"
+  description="Book a close-up magician in San Diego for cocktail hour, mixers, private parties, and galas. Strolling magic that moves with the room."
+  keywords="close-up magician San Diego, close-up magician in San Diego, cocktail hour magician, cocktail hour magician San Diego, strolling magician San Diego, roaming magician San Diego"
+  ogUrl={pageUrl}
+  ogImage={new URL(hero.src, Astro.site).href}
+  ogImageWidth={hero.width}
+  ogImageHeight={hero.height}
+  preloadImageSrcset={hero.srcset}
+  structuredData={[serviceSchema, faqSchema]}
+  hideFooter={true}
+  breadcrumbName="Close-Up Magician San Diego"
+>
+    <section class="hero-section content-hero">
+        <CoverPhoto {...hero} eager alt="Burning playing cards suspended above an open hand, for close-up cocktail hour magic" />
+        <div class="content-container">
+            <p class="lead">STROLLING MAGIC FOR MIXERS, PARTIES, AND GALAS</p>
+            <h1>Close-Up Magician in San Diego</h1>
+            <p class="lead">Close-up magician in San Diego and cocktail hour magician for mixers, parties, and galas</p>
+            <p class="content-mt-medium cta-mobile-center"><a href="#inquire" class="content-btn">Request a Performer</a></p>
+        </div>
+    </section>
+
+    <section class="content-info">
+        <div class="content-container">
+            <h2>Hire a Close-Up Magician in San Diego</h2>
+            <div class="content-row">
+                <div class="content-col content-col-full">
+                    <div class="content-details-card">
+                        <p>A close-up magician in San Diego is booked when the room should keep moving. The work happens in the hands, a few feet from the guests, with cards, coins, or something borrowed from the group. A cocktail hour magician strolls, gathers a small circle, finishes a short piece, and lets the conversation continue. The performer is matched from trusted local magicians of the society. Send the date, venue, guest count, and whether people will be standing in the form below.</p>
+                        <p>Close-up magic is not a smaller stage show. It is a different way of holding a room: group by group, at arm's length, without asking anyone to sit. If you are still choosing among event types, start with <a href="/hire-magician/">hire a magician in San Diego</a>. Company hosts can read about a <a href="/hire-magician/corporate-events/">corporate magician in San Diego</a>. Couples can read about a <a href="/hire-magician/weddings/">wedding magician in San Diego</a>.</p>
+                        <p><em>No stage. No pause in the room. The impossible happens close enough to inspect.</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="magic-arts-section">
+        <div class="container">
+            <h2>How a Cocktail Hour Magician Works the Room</h2>
+            <p class="section-intro">A cocktail hour magician is a format, not a single event type. The same roaming close-up work serves a mixer, a private party, and a gala, as long as guests can gather in small groups and see the hands clearly.</p>
+            <div class="art-forms-container">
+                <div class="art-form">
+                    <div class="art-icon"><Icon name="spade" size={36} /></div>
+                    <h3>Inches From the Guests</h3>
+                    <p>Close-up magic is meant to be seen by the people standing nearest. Pieces stay short so the group can watch, react, and return to the evening. Borrowed objects — a ring, a bill, a signed card — keep the work personal without a spotlight.</p>
+                </div>
+                <div class="art-form">
+                    <div class="art-icon"><Icon name="masks" size={36} /></div>
+                    <h3>Strolling, Not Staging</h3>
+                    <p>The performer moves through the room rather than asking the room to sit. That is why a standing reception, a mixer, and a gala foyer all suit this work. If the host later wants one shared performance, that is a parlor or stage conversation.</p>
+                </div>
+                <div class="art-form">
+                    <div class="art-icon"><Icon name="people" size={36} /></div>
+                    <h3>Group by Group Coverage</h3>
+                    <p>One close-up magician covers a gathering by visiting groups in turn. Guests who have not yet seen the work still have the rest of the hour. Larger rooms may need a second performer so more people can see the magic clearly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-info hire-event-section">
+        <div class="content-container">
+            <h2>Close-Up Magic for Mixers, Private Parties, and Galas</h2>
+            <p class="hire-section-lead">A cocktail hour magician is useful anywhere guests are standing, circulating, or seated at separate tables. The setting changes. The need for close, mobile work does not.</p>
+            <div class="hire-event-stack">
+                <article class="content-details-card hire-event-card">
+                    <h3>Mixers and Standing Receptions</h3>
+                    <p>At a mixer, guests often stay with the people they already know. A close-up magician gives a small circle a shared moment and an easy remark afterward. The performer does not need a microphone, a spotlight, or a cleared floor. The host keeps the reception. The magic travels.</p>
+                    <p><em>The ice breaks because something impossible happened inside the group.</em></p>
+                </article>
+                <article class="content-details-card hire-event-card">
+                    <h3>Private Parties</h3>
+                    <p>Private parties often mix standing conversation with seated pockets of guests. Close-up magic can move through both. An estate gathering in La Jolla or a North County celebration can hold this work without a stage. Tell us the layout, including whether guests will drift between rooms or a garden.</p>
+                    <p><em>The host keeps the party. The performer visits the guests.</em></p>
+                </article>
+                <article class="content-details-card hire-event-card">
+                    <h3>Galas</h3>
+                    <p>Galas usually have a reception hour before the program. A cocktail hour magician can work that hour, then step aside when the room is asked to sit. If the host wants a featured performance later, that is a parlor or stage booking, not a close-up one. Name both hours in the inquiry if you are considering each.</p>
+                    <p><em>The reception stays social. The program stays intact.</em></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience-magic-section">
+        <CoverPhoto {...experienceImage} alt="Close-up portrait of a performer framed by warm points of light" />
+        <div class="container">
+            <h2>How We Match a Close-Up Magician</h2>
+            <p class="section-intro">Bookings are matched with trusted local magicians from the society. The match follows the room, the guest count, and whether people will be standing or seated.</p>
+            <div class="magic-experience-content">
+                <div class="magic-experience-text">
+                    <div class="magic-benefit-cards">
+                        <div class="magic-benefit-card">
+                            <span class="benefit-icon"><Icon name="star" size={24} /></span>
+                            <h3>Work That Reads Up Close</h3>
+                            <p>The performer is chosen for close-up skill: magic that holds a small group at arm's length, without a stage or a sound system.</p>
+                        </div>
+                        <div class="magic-benefit-card">
+                            <span class="benefit-icon"><Icon name="eye" size={24} /></span>
+                            <h3>Coverage From the Guest Count</h3>
+                            <p>One performer, a second performer, or a different format is recommended from the count and the layout you share.</p>
+                        </div>
+                        <div class="magic-benefit-card">
+                            <span class="benefit-icon"><Icon name="lock" size={24} /></span>
+                            <h3>Almost No Setup</h3>
+                            <p>Strolling cocktail hour magic needs guest flow and enough light to see the hands. It does not need a stage plot.</p>
+                        </div>
+                        <div class="magic-benefit-card">
+                            <span class="benefit-icon"><Icon name="chain" size={24} /></span>
+                            <h3>Private Inquiry</h3>
+                            <p>Send the date, venue, and guest count through the form. We review the gathering and match a San Diego close-up magician to it.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="magic-arts-section hire-testimonials-section">
+        <div class="container">
+            <h2>What Hosts Remember About Close-Up Magic</h2>
+            <p class="section-intro">These remarks come from San Diego events already shared on the booking page, where close-up work happened among the guests.</p>
+            <div class="hire-testimonial-grid">
+                {testimonials.map((item) => (
+                    <figure class="hire-testimonial-card">
+                        <blockquote>
+                            <p>“{item.quote}”</p>
+                        </blockquote>
+                        <figcaption>
+                            <cite>{item.name}</cite>
+                            <span>{item.detail}</span>
+                        </figcaption>
+                    </figure>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="magic-arts-section hire-faq-section">
+        <div class="container">
+            <h2>Close-Up Magician San Diego FAQ</h2>
+            <p class="section-intro">These answers help a host decide whether cocktail hour magic is the right format before the inquiry is sent.</p>
+            <div class="hire-faq-list">
+                {faqs.map((faq) => (
+                    <article class="hire-faq-item">
+                        <div class="art-icon"><Icon name={faq.icon} size={28} /></div>
+                        <div>
+                            <h3>{faq.question}</h3>
+                            <p>{faq.answer}</p>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="content-info hire-booking-section">
+        <div class="content-container">
+            <h2>Book a Close-Up Magician in San Diego</h2>
+            <p class="hire-section-lead">Three short steps stand between the date and a San Diego close-up magician matched to the room.</p>
+            <ol class="hire-booking-steps">
+                <li class="hire-booking-step">
+                    <span class="hire-step-icon"><Icon name="step-1" size={36} /></span>
+                    <h3>Share the gathering</h3>
+                    <p>Send the date, venue, guest count, and whether guests will be standing, circulating, or seated at tables.</p>
+                </li>
+                <li class="hire-booking-step">
+                    <span class="hire-step-icon"><Icon name="step-2" size={36} /></span>
+                    <h3>Receive the match</h3>
+                    <p>We match a trusted local close-up magician to cocktail hour, a mixer, a private party, or a gala reception.</p>
+                </li>
+                <li class="hire-booking-step">
+                    <span class="hire-step-icon"><Icon name="step-3" size={36} /></span>
+                    <h3>Confirm and host</h3>
+                    <p>Confirm the details, then host while the performer moves through the room.</p>
+                </li>
+            </ol>
+            <p class="content-mt-medium cta-mobile-center hire-booking-cta"><a href="#inquire" class="content-btn">Request a Performer</a></p>
+            <p class="section-intro">Return to <a href="/hire-magician/">hire a magician in San Diego</a>, or read about a <a href="/hire-magician/corporate-events/">corporate magician in San Diego</a> and a <a href="/hire-magician/weddings/">wedding magician in San Diego</a>.</p>
+        </div>
+    </section>
+
+    <HireMagicianForm />
+</Layout>
