@@ -868,7 +868,7 @@ body[data-hide-footer="true"] footer {
 .owl-watcher {
     position: fixed;
     height: 68px;
-    z-index: 9900;
+    z-index: 20000;
     opacity: 0;
     pointer-events: none;
     transform: scale(1);
@@ -920,7 +920,7 @@ body[data-hide-footer="true"] footer {
         height: 40px;
     }
     .owl-watcher {
-        height: 50px;
+        height: 62.5px;
     }
     .header-left {
         gap: 10px;
