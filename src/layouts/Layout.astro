@@ -21,6 +21,7 @@ import '../styles/content-styles.css';
 import '../styles/transitions.css';
 import '../styles/dynamic-styles.css';
 import { SITE_URL, breadcrumbSchema, toCanonicalUrl } from '../utils/seo';
+import GoldOwl from '../components/GoldOwl.astro';
 
 interface Props {
   title: string;
@@ -177,22 +178,14 @@ const allStructuredData = [
 <body data-hide-footer={hideFooter ? "true" : "false"}>
     <header class="main-header">
         <div class="header-container">
-            <div class="magic-eyes">
-                <div class="eye left">
-                    <div class="iris"></div>
-                    <div class="pupil"></div>
+            <div class="header-left">
+                <GoldOwl uid="perch" variant="perch" />
+                <div class="logo">
+                  <a href="/">
+                    <p class="logo-name">The Parlour</p>
+                    <p class="tagline">The World's Most Exclusive Society of Magic</p>
+                  </a>
                 </div>
-                <div class="eye right">
-                    <div class="iris"></div>
-                    <div class="pupil"></div>
-                </div>
-            </div>
-
-            <div class="logo">
-              <a href="/">
-                <p class="logo-name">The Parlour</p>
-                <p class="tagline">The World's Most Exclusive Society of Magic</p>
-              </a>
             </div>
             
             <nav class="main-nav">
@@ -337,5 +330,6 @@ const allStructuredData = [
     <!-- Main Coordinator JS -->
     <script is:inline src="/js/main.js"></script>
     <script is:inline src="/js/transitions.js"></script>
+    <GoldOwl uid="watcher" variant="watcher" />
 </body>
 </html>

@@ -1,0 +1,43 @@
+---
+import owlSvg from '../assets/owl.svg?raw';
+
+interface Props {
+  uid: string;
+  variant: 'perch' | 'watcher';
+}
+
+const { uid, variant } = Astro.props;
+
+const animatedIds = [
+  'owl-eye-left',
+  'owl-eye-right',
+  'owl-pupil-left',
+  'owl-pupil-right',
+  'owl-lid-left',
+  'owl-lid-right',
+  'owl-wing-left',
+  'owl-wing-right',
+  'owl-body',
+];
+
+let svg = owlSvg
+  .replace(/\sid="([^"]+)"/g, (_, id) => ` id="${uid}-${id}"`)
+  .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${uid}-${id})`)
+  .replace(/href="#([^"]+)"/g, (_, id) => `href="#${uid}-${id}"`)
+  .replace(
+    /\sstyle="transform:scaleY\(0\);transform-origin:center top;transform-box:fill-box"/g,
+    ''
+  )
+  .replace(
+    '<svg xmlns="http://www.w3.org/2000/svg"',
+    '<svg class="owl-svg" xmlns="http://www.w3.org/2000/svg" overflow="visible" aria-hidden="true" focusable="false"'
+  );
+
+for (const id of animatedIds) {
+  svg = svg.replace(`id="${uid}-${id}"`, `id="${uid}-${id}" class="${id}"`);
+}
+---
+
+<div class:list={['magic-eyes', 'owl', `owl-${variant}`]} aria-hidden="true">
+  <Fragment set:html={svg} />
+</div>
