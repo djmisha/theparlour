@@ -105,7 +105,65 @@ window.createMagicParticle = function () {
   });
 };
 
+function sparkleEffect() {
+  for (let i = 0; i < 300; i++) window.createSparkle();
+}
+
+function spinTextEffect() {
+  if (typeof window.spinPageText === "function") window.spinPageText();
+}
+
+window.resetPageFlip = function () {
+  (window._pageFlipTimers || []).forEach(function (id) {
+    clearTimeout(id);
+  });
+  window._pageFlipTimers = [];
+  var stage = document.getElementById("page-stage");
+  if (stage) {
+    stage.style.transition = "";
+    stage.style.transform = "";
+    stage.style.transformOrigin = "";
+  }
+  document.documentElement.style.overflow = "";
+  window._pageFlipRunning = false;
+};
+
+function flipPageEffect() {
+  var stage = document.getElementById("page-stage");
+  if (!stage || window._pageFlipRunning) return;
+  window._pageFlipRunning = true;
+  window._pageFlipTimers = [];
+  var originY = window.pageYOffset + window.innerHeight / 2;
+  stage.style.transformOrigin = "50% " + originY + "px";
+  stage.style.transition = "transform 0.9s ease";
+  document.documentElement.style.overflow = "hidden";
+  void stage.offsetWidth;
+  stage.style.transform = "rotate(180deg)";
+  window._pageFlipTimers.push(
+    setTimeout(function () {
+      stage.style.transform = "rotate(0deg)";
+      window._pageFlipTimers.push(
+        setTimeout(function () {
+          window.resetPageFlip();
+        }, 900)
+      );
+    }, 3900)
+  );
+}
+
+window._eyeEffects = [sparkleEffect, spinTextEffect, flipPageEffect];
+
 window.setupMagicTricks = function () {
+  window.resetPageFlip();
+  if (typeof window.clearPageTextSpin === "function") {
+    window.clearPageTextSpin();
+  }
+  if (window._eyeEffectBusyTimer) {
+    clearTimeout(window._eyeEffectBusyTimer);
+    window._eyeEffectBusyTimer = null;
+  }
+  window._eyeEffectBusy = false;
+
   // Clean up any stray magic areas outside overlay
   if (
     $("#magic-area").length > 0 &&
@@ -147,29 +205,39 @@ window.setupMagicTricks = function () {
     .off("click.sparkle")
     .on("click.sparkle", function (e) {
       e.preventDefault();
-      // Run the current effect from the extensible effects array
-      var effect = window._eyeEffects && window._eyeEffects.length
-        ? window._eyeEffects[Math.floor(Math.random() * window._eyeEffects.length)]
-        : null;
-      if (effect) {
-        effect();
-      } else {
+      if (window._eyeEffectBusy) return;
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var effects = reduceMotion
+        ? [sparkleEffect]
+        : window._eyeEffects && window._eyeEffects.length
+          ? window._eyeEffects
+          : null;
+      if (!effects) {
         for (let i = 0; i < 300; i++) {
           window.createSparkle();
         }
+        return;
       }
+      var pool = effects.filter(function (effect) {
+        return effect !== window._lastEyeEffect;
+      });
+      if (!pool.length) pool = effects;
+      var effect = pool[Math.floor(Math.random() * pool.length)];
+      window._lastEyeEffect = effect;
+      window._eyeEffectBusy = true;
+      effect();
+      var duration = 1200;
+      if (effect === spinTextEffect) duration = 5000;
+      if (effect === flipPageEffect) duration = 4800;
+      window._eyeEffectBusyTimer = setTimeout(function () {
+        window._eyeEffectBusy = false;
+        window._eyeEffectBusyTimer = null;
+      }, duration);
     });
 
   // Expose magic functions so navigation.js overlay can call them
   window._startMagicTrick = startMagicTrick;
   window._showSecretOverlay = showSecretOverlay;
-
-  // Extensible effects array — add new effects here in the future
-  window._eyeEffects = window._eyeEffects || [
-    function sparkleEffect() {
-      for (let i = 0; i < 300; i++) window.createSparkle();
-    }
-  ];
 
   function startMagicTrick() {
     const firstSetOfCards = ["🂢", "🃄", "🃙", "🂦", "🃓"];

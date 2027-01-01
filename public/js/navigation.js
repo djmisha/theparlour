@@ -148,7 +148,43 @@ window.setupHamburgerMenu = function () {
   }
 };
 
+window.clearPageTextSpin = function () {
+  (window._spinPageTextTimers || []).forEach(function (id) {
+    clearTimeout(id);
+  });
+  window._spinPageTextTimers = [];
+  $("p, h1, h2, h3, h4, h5, h6, a").css({ transition: "", transform: "" });
+};
+
+window.spinPageText = function () {
+  var textElements = $("p, h1, h2, h3, h4, h5, h6, a");
+  textElements.each(function () {
+    var element = $(this);
+    var direction = Math.random() > 0.5 ? 1 : -1;
+    var delay = Math.random() * 0.8;
+    element.css({
+      transition: "transform 1s ease " + delay + "s",
+      "transform-origin": "center center",
+    });
+    window._spinPageTextTimers = window._spinPageTextTimers || [];
+    window._spinPageTextTimers.push(
+      setTimeout(function () {
+        element.css("transform", "rotate(" + 360 * direction + "deg)");
+        window._spinPageTextTimers.push(
+          setTimeout(function () {
+            element.css({ transition: "", transform: "" });
+          }, 4000)
+        );
+      }, 1000)
+    );
+  });
+};
+
 window.setupBackToTopButton = function () {
+  if (typeof window.clearPageTextSpin === "function") {
+    window.clearPageTextSpin();
+  }
+
   var backToTopBtn = $("#back-to-top-btn");
   if (!backToTopBtn.length) return;
 
@@ -165,24 +201,7 @@ window.setupBackToTopButton = function () {
   backToTopBtn.off("click").on("click", function (e) {
     e.preventDefault();
     $(this).addClass("levitating");
-    var textElements = $("p, h1, h2, h3, h4, h5, h6, a").filter(function () {
-      return !$(this).closest("").length;
-    });
-    textElements.each(function () {
-      var element = $(this);
-      var direction = Math.random() > 0.5 ? 1 : -1;
-      var delay = Math.random() * 0.8;
-      element.css({
-        transition: "transform 1s ease " + delay + "s",
-        "transform-origin": "center center",
-      });
-      setTimeout(function () {
-        element.css("transform", "rotate(" + 360 * direction + "deg)");
-        setTimeout(function () {
-          element.css({ transition: "", transform: "" });
-        }, 4000);
-      }, 1000);
-    });
+    window.spinPageText();
     $("html, body").animate({ scrollTop: 0 }, 1000, function () {
       backToTopBtn.removeClass("levitating");
     });

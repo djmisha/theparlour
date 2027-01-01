@@ -176,6 +176,7 @@ const allStructuredData = [
 
 </head>
 <body data-hide-footer={hideFooter ? "true" : "false"}>
+    <div id="page-stage">
     <header class="main-header">
         <div class="header-container">
             <div class="header-left">
@@ -241,7 +242,6 @@ const allStructuredData = [
         </div>
         <div class="header-divider"></div>
     </header>
-    <div class="magic-transition-overlay" id="magic-transition-overlay"></div>
 
     <!-- Hidden form for Netlify form detection (JS-rendered forms need a static counterpart) -->
     <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" style="display:none">
@@ -309,6 +309,8 @@ const allStructuredData = [
             </div>
         </div>
     </footer>
+    </div>
+    <div class="magic-transition-overlay" id="magic-transition-overlay"></div>
 
     <!-- jQuery -->
     <script is:inline src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
