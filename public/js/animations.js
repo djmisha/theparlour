@@ -25,148 +25,185 @@ window.setupMembershipAnimations = function () {
 };
 
 window.setupHeaderEyes = function () {
-  var eyes = $(".magic-eyes");
-  if (!eyes.length) return;
-
-  // The 4 corner positions (as [top/bottom, left/right, value, value])
-  var CORNERS = [
-    { top: "30px",  bottom: "auto", left: "30px",  right: "auto" },  // top-left
-    { top: "30px",  bottom: "auto", left: "auto",  right: "30px" },  // top-right
-    { top: "auto",  bottom: "40px", left: "30px",  right: "auto" },  // bottom-left
-    { top: "auto",  bottom: "40px", left: "auto",  right: "30px" },  // bottom-right
-  ];
-
-  var SCROLL_THRESHOLD = 100;   // px below top to show eyes
-  var CYCLE_INTERVAL   = 60000; // ms between relocations (1 minute)
-
-  var currentCornerIndex = -1;  // will be set on first show
-  var cycleTimer = null;
-  var isVisible = false;
-
-  // Make eyes fixed-position
-  eyes.css({
-    position: "fixed",
-    transform: "none",
-    transition: "opacity 0.6s ease",
-    opacity: "0",
-    display: "flex",
-    zIndex: "9900",
-  });
-
-  function getRandomCorner(exclude) {
-    var available = CORNERS.map(function(_, i) { return i; }).filter(function(i) { return i !== exclude; });
-    // Fallback to any corner if somehow available is empty
-    if (!available.length) return 0;
-    return available[Math.floor(Math.random() * available.length)];
+  if (typeof window._owlTeardown === "function") {
+    window._owlTeardown();
   }
 
-  function placeEyesAtCorner(index) {
-    var c = CORNERS[index];
-    eyes.css({
-      top: c.top,
-      bottom: c.bottom,
-      left: c.left,
-      right: c.right,
+  var perch = document.querySelector(".owl-perch");
+  var watcher = document.querySelector(".owl-watcher");
+  if (!perch && !watcher) return;
+
+  var CORNERS = ["corner-tl", "corner-tr", "corner-bl", "corner-br"];
+  var SCROLL_THRESHOLD = 100;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var timers = [];
+  var currentCorner = -1;
+  var watcherVisible = false;
+  var relocating = false;
+  var dwellArmed = false;
+  var lastPointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+  function later(fn, ms) {
+    var id = setTimeout(function () {
+      timers = timers.filter(function (t) { return t !== id; });
+      if (document.hidden) {
+        later(fn, ms);
+        return;
+      }
+      fn();
+    }, ms);
+    timers.push(id);
+    return id;
+  }
+
+  function clearTimers() {
+    timers.forEach(function (id) { clearTimeout(id); });
+    timers = [];
+  }
+
+  function rand(min, max) {
+    return min + Math.random() * (max - min);
+  }
+
+  function blink(owl) {
+    if (!owl || reduceMotion) return;
+    owl.classList.add("is-blinking");
+    later(function () {
+      owl.classList.remove("is-blinking");
+    }, 90);
+  }
+
+  function scheduleBlink(owl) {
+    if (!owl || reduceMotion) return;
+    later(function () {
+      blink(owl);
+      scheduleBlink(owl);
+    }, rand(2200, 6200));
+  }
+
+  function followPointer(e) {
+    lastPointer.x = e.clientX;
+    lastPointer.y = e.clientY;
+    if (!watcherVisible || !watcher || reduceMotion) return;
+    ["left", "right"].forEach(function (side) {
+      var eye = watcher.querySelector(".owl-eye-" + side);
+      var pupil = watcher.querySelector(".owl-pupil-" + side);
+      if (!eye || !pupil) return;
+      var rect = eye.getBoundingClientRect();
+      var dx = e.clientX - (rect.left + rect.width / 2);
+      var dy = e.clientY - (rect.top + rect.height / 2);
+      var dist = Math.hypot(dx, dy) || 1;
+      var max = Math.min(rect.width, rect.height) * 0.22;
+      var travel = Math.min(max, dist / 14);
+      pupil.style.transform = "translate(" + ((dx / dist) * travel) + "px, " + ((dy / dist) * travel) + "px)";
     });
-    currentCornerIndex = index;
   }
 
-  function showEyes() {
-    if (isVisible) return;
-    isVisible = true;
-    var newCorner = getRandomCorner(currentCornerIndex);
-    placeEyesAtCorner(newCorner);
-    eyes.css("opacity", "1");
-    startCycle();
+  function setCorner(index) {
+    if (!watcher) return;
+    CORNERS.forEach(function (name) { watcher.classList.remove(name); });
+    watcher.classList.add(CORNERS[index]);
+    currentCorner = index;
   }
 
-  function hideEyes(immediate) {
-    if (!isVisible) return;
-    isVisible = false;
-    if (immediate) {
-      eyes.css({ opacity: "0", transition: "none" });
-      setTimeout(function() { eyes.css("transition", "opacity 0.6s ease"); }, 50);
-    } else {
-      eyes.css("opacity", "0");
-    }
-    stopCycle();
+  function nextCorner() {
+    var choices = CORNERS.map(function (_, i) { return i; }).filter(function (i) {
+      return i !== currentCorner;
+    });
+    return choices[Math.floor(Math.random() * choices.length)];
+  }
+
+  function scheduleRuffle() {
+    if (!watcher || reduceMotion) return;
+    later(function () {
+      if (watcherVisible && !relocating) {
+        watcher.classList.add("is-ruffling");
+        later(function () {
+          watcher.classList.remove("is-ruffling");
+        }, 520);
+      }
+      scheduleRuffle();
+    }, rand(8000, 15000));
+  }
+
+  function scheduleDwell() {
+    if (!watcher || reduceMotion || dwellArmed) return;
+    dwellArmed = true;
+    later(function () {
+      dwellArmed = false;
+      if (watcherVisible) relocate();
+    }, rand(20000, 45000));
   }
 
   function relocate() {
-    // Fade out, move to new corner, fade back in
-    eyes.css("opacity", "0");
-    setTimeout(function () {
-      if (!isVisible) return; // aborted during fade
-      var newCorner = getRandomCorner(currentCornerIndex);
-      placeEyesAtCorner(newCorner);
-      eyes.css("opacity", "1");
-    }, 650);
+    if (!watcher || !watcherVisible || relocating) return;
+    relocating = true;
+    watcher.classList.add("is-vanishing");
+    later(function () {
+      if (!watcherVisible) {
+        watcher.classList.remove("is-vanishing");
+        relocating = false;
+        return;
+      }
+      setCorner(nextCorner());
+      watcher.classList.remove("is-vanishing");
+      relocating = false;
+      followPointer({ clientX: lastPointer.x, clientY: lastPointer.y });
+      scheduleDwell();
+    }, reduceMotion ? 280 : 560);
   }
 
-  function startCycle() {
-    stopCycle();
-    cycleTimer = setInterval(relocate, CYCLE_INTERVAL);
+  function showWatcher() {
+    if (!watcher || watcherVisible) return;
+    watcherVisible = true;
+    if (currentCorner < 0) setCorner(nextCorner());
+    watcher.classList.remove("is-vanishing");
+    watcher.classList.add("is-visible");
+    followPointer({ clientX: lastPointer.x, clientY: lastPointer.y });
+    scheduleDwell();
   }
 
-  function stopCycle() {
-    if (cycleTimer) {
-      clearInterval(cycleTimer);
-      cycleTimer = null;
+  function hideWatcher() {
+    if (!watcher || !watcherVisible) return;
+    watcherVisible = false;
+    relocating = false;
+    watcher.classList.remove("is-visible", "is-vanishing", "is-ruffling");
+  }
+
+  function onScroll() {
+    if (window.scrollY >= SCROLL_THRESHOLD) showWatcher();
+    else hideWatcher();
+  }
+
+  function onVisibility() {
+    if (!document.hidden && watcherVisible) {
+      followPointer({ clientX: lastPointer.x, clientY: lastPointer.y });
     }
   }
 
-  // Scroll listener — show/hide based on threshold
-  $(window).off("scroll.eyes").on("scroll.eyes", function () {
-    var scrollY = $(this).scrollTop();
-    if (scrollY >= SCROLL_THRESHOLD) {
-      showEyes();
-    } else {
-      hideEyes(false);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  document.addEventListener("mousemove", followPointer);
+  document.addEventListener("visibilitychange", onVisibility);
+
+  scheduleBlink(perch);
+  scheduleBlink(watcher);
+  if (!reduceMotion) {
+    scheduleRuffle();
+  }
+  onScroll();
+
+  window._owlTeardown = function () {
+    clearTimers();
+    window.removeEventListener("scroll", onScroll);
+    document.removeEventListener("mousemove", followPointer);
+    document.removeEventListener("visibilitychange", onVisibility);
+    if (perch) perch.classList.remove("is-blinking");
+    if (watcher) {
+      watcher.classList.remove("is-blinking", "is-ruffling", "is-vanishing");
+      watcher.querySelectorAll(".owl-pupil-left, .owl-pupil-right").forEach(function (pupil) {
+        pupil.style.transform = "";
+      });
     }
-  });
-
-  // Initial check (if page starts scrolled)
-  if ($(window).scrollTop() >= SCROLL_THRESHOLD) {
-    showEyes();
-  }
-
-  // Mouse-tracking: pupils follow cursor
-  $(document).off("mousemove.headerEyes").on("mousemove.headerEyes", function (e) {
-    if (!isVisible) return;
-    $(".magic-eyes .pupil").each(function () {
-      var pupil = $(this);
-      var eye = pupil.parent();
-      var eyeRect = eye[0].getBoundingClientRect();
-      var eyeCenterX = eyeRect.left + eyeRect.width / 2;
-      var eyeCenterY = eyeRect.top + eyeRect.height / 2;
-      var deltaX = e.clientX - eyeCenterX;
-      var deltaY = e.clientY - eyeCenterY;
-      var angle = Math.atan2(deltaY, deltaX);
-      var eyeRadius = eye.width() / 2;
-      var maxDistance = eyeRadius - pupil.width() / 2;
-      var distance = Math.min(
-        Math.sqrt(deltaX * deltaX + deltaY * deltaY) / 5,
-        maxDistance
-      );
-      var pupilX = Math.cos(angle) * distance;
-      var pupilY = Math.sin(angle) * distance;
-      pupil.css("transform", "translate(calc(-50% + " + pupilX + "px), calc(-50% + " + pupilY + "px))");
-    });
-  });
-
-  // Random blinking
-  if (window.blinkInterval) clearInterval(window.blinkInterval);
-
-  function randomBlink() {
-    var randomDelay = Math.floor(Math.random() * 4000) + 2000;
-    window.blinkInterval = setTimeout(function () {
-      $(".magic-eyes .eye").addClass("blinking");
-      setTimeout(function () {
-        $(".magic-eyes .eye").removeClass("blinking");
-      }, 500);
-      randomBlink();
-    }, randomDelay);
-  }
-
-  randomBlink();
+    window._owlTeardown = null;
+  };
 };

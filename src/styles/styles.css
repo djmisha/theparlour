@@ -826,9 +826,15 @@ body[data-hide-footer="true"] footer {
         position: relative;
     }
     
+    .header-left {
+        flex: 1;
+        min-width: 0;
+    }
+
     .logo {
         flex: 1;
         text-align: left;
+        min-width: 0;
     }
     
     .hero-content h1 {
@@ -843,82 +849,115 @@ body[data-hide-footer="true"] footer {
         padding: 50px 0;
     }
 
-    .magic-eyes {
-        top: 50%;
-        left: 140px;
-        transform: translate(-50%, -50%);
-    }
 }
-.magic-eyes {
-    position: fixed;
-    top: 30px;
-    left: 30px;
-    display: flex;
-    z-index: 9900;
-    pointer-events: auto;
+.owl {
+    display: block;
+    flex-shrink: 0;
     cursor: pointer;
-    gap: 6px;
+    line-height: 0;
+}
+.owl-svg {
+    display: block;
+    height: 100%;
+    width: auto;
+    overflow: visible;
+}
+.owl-perch {
+    height: 58px;
+}
+.owl-watcher {
+    position: fixed;
+    height: 68px;
+    z-index: 9900;
     opacity: 0;
-    transition: opacity 0.6s ease;
+    pointer-events: none;
+    transform: scale(1);
+    transition: opacity 0.55s ease, transform 0.55s ease;
 }
-.magic-eyes .eye {
-    width: 28px;
-    height: 28px;
-    background: #1a1a1a;
-    border-radius: 50%;
-    margin: 0;
-    position: relative;
-    box-shadow: 0 0 8px rgba(201, 169, 89, 0.3);
-    overflow: hidden;
-    border: 2px solid rgba(201, 169, 89, 0.4);
+.owl-watcher.corner-tl { top: 30px; left: 30px; right: auto; bottom: auto; }
+.owl-watcher.corner-tr { top: 30px; right: 30px; left: auto; bottom: auto; }
+.owl-watcher.corner-bl { bottom: 40px; left: 30px; right: auto; top: auto; }
+.owl-watcher.corner-br { bottom: 40px; right: 30px; left: auto; top: auto; }
+.owl-watcher.is-visible {
+    opacity: 1;
+    pointer-events: auto;
 }
-
-.magic-eyes .eye::before,
-.magic-eyes .eye::after {
-    display: none;
+.owl-watcher.is-vanishing {
+    opacity: 0;
+    transform: scale(0.84);
+    filter: blur(5px);
+    pointer-events: none;
 }
-
-.magic-eyes .eye .iris {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, #ffffff 0%, #cccccc 90%);
-    z-index: 1;
+.owl-lid-left,
+.owl-lid-right {
+    transform: scaleY(0);
+    transform-origin: center top;
+    transform-box: fill-box;
+    transition: transform 0.08s ease-in;
 }
-
-.magic-eyes .pupil {
-    width: 9px;
-    height: 9px;
-    background: #000;
-    border-radius: 50%;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    transition: all 0.05s ease;
-    z-index: 2;
-    box-shadow: none;
+.owl.is-blinking .owl-lid-left,
+.owl.is-blinking .owl-lid-right {
+    transform: scaleY(1);
 }
-
-@keyframes eyeBlink {
-    0% { transform: scale(1, 1); }
-    45% { transform: scale(1, 1); }
-    50% { transform: scale(1, 0.1); }
-    55% { transform: scale(1, 1); }
-    100% { transform: scale(1, 1); }
+.owl-pupil-left,
+.owl-pupil-right {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.12s ease-out;
 }
-
-.magic-eyes .eye.blinking {
-    animation: eyeBlink 0.2s ease-in-out;
+.owl-wing-left,
+.owl-wing-right {
+    transform-box: view-box;
+    transition: transform 0.42s ease;
 }
+.owl-wing-left { transform-origin: 76px 226px; }
+.owl-wing-right { transform-origin: 269px 226px; }
+.owl-watcher.is-ruffling .owl-wing-left { transform: rotate(-16deg); }
+.owl-watcher.is-ruffling .owl-wing-right { transform: rotate(16deg); }
 
 @media (max-width: 768px) {
-    .magic-eyes {
+    .owl-perch {
+        height: 40px;
+    }
+    .owl-watcher {
+        height: 50px;
+    }
+    .header-left {
+        gap: 10px;
+        min-width: 0;
+        flex: 1;
+    }
+}
+
+@media (max-width: 400px) {
+    .owl-perch {
+        height: 34px;
+    }
+    .tagline {
         display: none;
+    }
+    .logo .logo-name {
+        font-size: 1.35rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .owl-lid-left,
+    .owl-lid-right,
+    .owl-pupil-left,
+    .owl-pupil-right,
+    .owl-wing-left,
+    .owl-wing-right,
+    .owl-watcher {
+        transition: opacity 0.3s ease;
+    }
+    .owl-watcher.is-vanishing {
+        transform: none;
+        filter: none;
+    }
+    .owl-watcher.is-ruffling .owl-wing-left,
+    .owl-watcher.is-ruffling .owl-wing-right {
+        transform: none;
     }
 }
 

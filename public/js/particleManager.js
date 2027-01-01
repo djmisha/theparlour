@@ -112,17 +112,15 @@ document.addEventListener("DOMContentLoaded", function () {
       particlesContainer.style.display = "block";
       particlesJS("particles-js", particlesConfig);
 
-      const magicEyes = document.querySelector(".magic-eyes");
-      if (magicEyes) {
+      document.querySelectorAll(".magic-eyes").forEach(function (magicEyes) {
         magicEyes.classList.add("particles-active");
-      }
+      });
     } else {
       particlesContainer.style.display = "none";
 
-      const magicEyes = document.querySelector(".magic-eyes");
-      if (magicEyes) {
+      document.querySelectorAll(".magic-eyes").forEach(function (magicEyes) {
         magicEyes.classList.remove("particles-active");
-      }
+      });
     }
   };
 
@@ -130,8 +128,7 @@ document.addEventListener("DOMContentLoaded", function () {
   setupParticlesContainer();
 
   // Add event listener to the magic eyes
-  const magicEyes = document.querySelector(".magic-eyes");
-  if (magicEyes) {
+  document.querySelectorAll(".magic-eyes").forEach(function (magicEyes) {
     magicEyes.addEventListener("click", function (e) {
       e.preventDefault();
       initParticles();
@@ -139,5 +136,5 @@ document.addEventListener("DOMContentLoaded", function () {
 
     magicEyes.style.cursor = "pointer";
     magicEyes.setAttribute("title", "Toggle magical sparkles");
-  }
+  });
 });
