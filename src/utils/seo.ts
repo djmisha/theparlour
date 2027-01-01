@@ -23,6 +23,9 @@ export function toCanonicalUrl(urlOrPath: string): string {
 const PAGE_BREADCRUMB_NAMES: Record<string, string> = {
   "/": "Home",
   "/hire-magician/": "Hire a Magician in San Diego",
+  "/hire-magician/corporate-events/": "Corporate Magician San Diego",
+  "/hire-magician/weddings/": "Wedding Magician San Diego",
+  "/hire-magician/close-up-cocktail-hour/": "Close-Up Magician San Diego",
   "/san-diego-magic-club/": "San Diego Magic Club",
   "/the-society/": "The Society",
   "/membership/": "Membership",
@@ -52,12 +55,28 @@ export function breadcrumbSchema(pathname: string, pageName?: string) {
   ];
 
   if (path !== "/") {
-    items.push({
-      "@type": "ListItem",
-      position: 2,
-      name,
-      item: `${SITE_URL}${path}`,
-    });
+    const hireParent = "/hire-magician/";
+    if (path.startsWith(hireParent) && path !== hireParent) {
+      items.push({
+        "@type": "ListItem",
+        position: 2,
+        name: "Hire a Magician",
+        item: `${SITE_URL}${hireParent}`,
+      });
+      items.push({
+        "@type": "ListItem",
+        position: 3,
+        name,
+        item: `${SITE_URL}${path}`,
+      });
+    } else {
+      items.push({
+        "@type": "ListItem",
+        position: 2,
+        name,
+        item: `${SITE_URL}${path}`,
+      });
+    }
   }
 
   return {

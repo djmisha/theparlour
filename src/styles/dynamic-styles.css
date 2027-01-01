@@ -138,6 +138,14 @@ body.overlay-open {
   padding-left: 10px;
 }
 
+.parlour-overlay-body .nav-column:first-child {
+  min-width: 0;
+}
+
+.parlour-overlay-body .nav-column ul li a[href="/san-diego-magic-club/"] {
+  white-space: nowrap;
+}
+
 /* Mobile nav overlay — stacked, no scroll needed */
 @media (max-width: 768px) {
   .parlour-overlay-body .nav-inner {
